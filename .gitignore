@@ -20,3 +20,7 @@ Thumbs.db
 
 # Local task guidelines (not pushed to repo)
 docs/panduan-final-project.md
+
+# Local AI agent skills & generated design-system scratch
+.agents/
+design-system/

@@ -1,14 +1,28 @@
 # Struktur Kode Sumber (`src/`)
 
-Pembagian modul kode mengikuti arsitektur di `README.md` dan `docs/arahan-pengembangan.md`:
+Halaman awal berada di `index.html` (root) agar langsung dapat diakses pada GitHub Pages / Vercel. Pembagian kode di `src/`:
 
-- `src/pages/` — halaman aplikasi: Beranda, Katalog, Detail Produk, Tentang Mitra, dan Portofolio (masalah mitra, solusi, peran anggota).
-- `src/styles/` — stylesheet responsif (*mobile-first*).
-- `src/js/three/` — modul grafika komputer berbasis Three.js:
-  - `fallback.js` — deteksi dukungan WebGL dan pengalihan ke foto asli bila gagal.
-  - `scene.js` — inisialisasi `WebGLRenderer`, `Scene`, dan kamera perspektif.
-  - `lighting.js` — pencahayaan (*key light* & *fill light*) untuk shading kain.
-  - `modelLoader.js` — pemuatan model `.glb`, skala proporsi, dan pemetaan tekstur PBR (`MeshStandardMaterial`).
-  - `controls.js` — transformasi objek, `OrbitControls` (rotasi 360°, zoom), dan *reset* tampilan.
-  - `index.js` — orkestrasi modul, *render loop*, *resize*, dan *dispose* memori WebGL.
-- `src/js/ui/` — pemuatan `data/products.json`, *rendering* kartu katalog, kontrol antarmuka, dan tombol kontak UMKM.
+- `src/pages/` — halaman aplikasi:
+  - `katalog.html` — katalog produk dengan pencarian dan filter teknik
+  - `detail.html` — detail produk & konfigurator 3D (ATM *Bandicoot Imaging* & *We Wear*)
+  - `tentang-mitra.html` — profil, lokasi, dokumentasi, dan kontak UMKM
+- `src/styles/` — stylesheet modular responsif (`base.css`, `components.css`, `pages.css`).
+- `src/js/ui/` — logika antarmuka:
+  - `nav.js` — navigasi responsif
+  - `data-service.js` — pemuatan `data/products.json` (dengan mode pratinjau otomatis bila JSON masih kosong)
+  - `catalog-ui.js` — rendering kartu katalog, pencarian, dan filter
+  - `detail-ui.js` — panel swatch motif, spesifikasi, dan ringkasan pesan kontak UMKM
+  - `viewer-bridge.js` — deteksi WebGL, kontrol toolbar, mode 3D vs Foto Asli, dan penghubung ke modul 3D
+- `src/js/three/` — modul Three.js (`fallback.js`, `scene.js`, `lighting.js`, `modelLoader.js`, `controls.js`, `index.js`).
+
+## Kontrak Integrasi Frontend → Three.js
+
+Modul `src/js/three/index.js` cukup menargetkan `<canvas id="batik-3d-canvas">` dan mendaftarkan objek `window.Batik3DViewer` dengan method berikut:
+
+- `loadProduct({ product, modelUrl, textureUrl })`
+- `setScale(scale)`
+- `zoomIn()` / `zoomOut()`
+- `setAutoRotate(enabled)`
+- `resetView()`
+
+Atau mendengarkan *custom event* `batik:viewer-command` pada `window`.

@@ -18,7 +18,7 @@ Proyek ini membangun katalog berbasis web dengan visualisasi kain tiga dimensi i
 
 ### Tujuan
 
-- Menghasilkan katalog batik 3D interaktif dan halaman portofolio yang dapat diakses melalui tautan publik.
+- Menghasilkan katalog batik 3D interaktif yang dapat diakses melalui tautan publik.
 - Menerapkan empat unsur minimum grafika komputer: transformasi & kontrol kamera, model pencahayaan & shading, pemetaan tekstur, dan interaktivitas.
 - Menyediakan informasi produk yang telah diverifikasi bersama mitra UMKM.
 - Membantu pengunjung mengeksplorasi produk batik dan menghubungi pengrajin secara langsung.
@@ -52,7 +52,6 @@ Aplikasi menampilkan model lembar kain 3D dengan lipatan ringan (`assets/models/
 - Perbandingan dengan foto produk asli
 - Informasi produk (bahan, ukuran, harga, ketersediaan, cerita motif)
 - Tombol kontak UMKM dengan ringkasan produk terpilih
-- Halaman portofolio proyek (masalah mitra, solusi, dan peran tiap anggota)
 - Tampilan responsif (*mobile* dan *desktop*)
 - Mekanisme *fallback* ke foto produk asli ketika WebGL tidak tersedia atau gagal memuat 3D
 
@@ -67,7 +66,7 @@ Dilakukan apabila seluruh fitur inti dan luaran wajib telah selesai:
 
 ## 4. Alur Pengguna
 
-1. Pengunjung membuka halaman awal (Beranda) untuk mengenal singkat Kampung Batik Tin Gundih atau mengakses halaman Portofolio.
+1. Pengunjung membuka halaman awal (Beranda) untuk mengenal singkat Kampung Batik Tin Gundih.
 2. Pengunjung membuka halaman Katalog dan memilih produk batik yang diminati.
 3. Aplikasi memuat data produk (`data/products.json`) lalu memeriksa dukungan WebGL.
 4. Jika WebGL tersedia, aplikasi menampilkan model kain 3D interaktif; jika tidak, aplikasi otomatis menampilkan foto produk asli sebagai *fallback*.
@@ -79,11 +78,10 @@ Dilakukan apabila seluruh fitur inti dan luaran wajib telah selesai:
 
 | Halaman | Isi |
 |---|---|
-| Beranda | Pengenalan mitra Kampung Batik Tin Gundih, foto utama, dan navigasi ke katalog serta portofolio |
+| Beranda | Pengenalan mitra Kampung Batik Tin Gundih, foto utama, dan tombol menuju katalog |
 | Katalog | Daftar produk batik (*card* dengan foto, nama motif, ringkasan, dan tombol detail) |
 | Detail Produk | Penampil 3D interaktif, kontrol tampilan, foto asli, informasi produk, dan tombol kontak UMKM |
 | Tentang Mitra | Profil singkat UMKM, lokasi, dokumentasi, dan kontak resmi |
-| Portofolio | Latar belakang masalah mitra, solusi yang dibangun, peran & kontribusi tiap anggota, serta tautan video demo |
 
 ## 6. Stack Teknologi
 
@@ -138,7 +136,6 @@ Pemisahan modul kode:
 ## 9. Daftar Luaran Wajib
 
 - [ ] Demo aplikasi publik (GitHub Pages / Vercel) dan repositori GitHub
-- [ ] Halaman portofolio publik (masalah mitra, solusi, peran anggota)
 - [ ] Simulasi katalog 3D interaktif sesuai 4 unsur minimum grafika komputer
 - [ ] Video demo berdurasi 60–90 detik (`docs/laporan/`)
 - [ ] Laporan akhir dan materi presentasi (`docs/laporan/`)
@@ -148,6 +145,7 @@ Pemisahan modul kode:
 
 ```text
 FP-GrafKom-10/
+├── index.html       # Halaman Beranda (entry point GitHub Pages / Vercel)
 ├── assets/          # Aset produksi web (models, textures, photos, icons)
 ├── data/            # Skema & data katalog produk tervalidasi (JSON)
 ├── docs/            # Arahan tim, diagram, progress, validasi mitra, kontribusi, log AI, sumber aset, laporan

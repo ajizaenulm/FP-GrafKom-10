@@ -17,7 +17,7 @@ Berikut alur kerja sistem dari sisi pengunjung hingga pemrosesan modul 3D dan *f
 ![Alur Sistem Katalog Batik Tin Gundih 3D](./diagrams/system-flow.png)
 
 Tahapan alur sistem:
-1. ***Landing Page* (Beranda)**: Pengunjung melihat pengenalan singkat Kampung Batik Tin Gundih dan dapat mengakses **Katalog Produk**, **Tentang Mitra**, maupun **Halaman Portofolio**.
+1. ***Landing Page* (Beranda)**: Pengunjung melihat pengenalan singkat Kampung Batik Tin Gundih dan dapat mengakses **Katalog Produk** maupun **Tentang Mitra**.
 2. **Katalog Produk**: Pengunjung menelusuri daftar batik dan memilih satu produk untuk dieksplorasi.
 3. **Muat Data Produk (`data/products.json`)**: Aplikasi membaca metadata produk terpilih (nama motif, bahan, dimensi, harga, cerita, jalur tekstur, dan foto asli).
 4. **Pengecekan WebGL (`fallback.js` — *WebGL Available?*)**: Sistem memeriksa dukungan WebGL sebelum menginisialisasi *renderer* 3D.
@@ -86,8 +86,8 @@ Setelah acuan disepakati, pengerjaan dipecah menjadi **dua sub-jalur paralel**:
      - `controls.js` — `OrbitControls`, kontrol transformasi, dan *reset* tampilan
      - `index.js` — orkestrasi modul, *render loop*, *resize*, dan pembersihan memori WebGL (*dispose*)
 
-3. **Modifikasi UI & Portofolio (`src/pages/`, `src/styles/`, `src/js/ui/`)**
-   - Membangun lima halaman utama sesuai `README.md`: **Beranda**, **Katalog**, **Detail Produk**, **Tentang Mitra**, dan **Halaman Portofolio** (masalah mitra, solusi, serta peran tiap anggota).
+3. **Modifikasi UI (HTML & CSS — `index.html`, `src/pages/`, `src/styles/`, `src/js/ui/`)**
+   - Membangun empat halaman utama sesuai `README.md`: **Beranda**, **Katalog**, **Detail Produk**, dan **Tentang Mitra**.
    - Menerapkan tata letak responsif (*mobile-first*) untuk seluler, tablet, dan desktop.
    - Menyediakan kontrol antarmuka (pilih motif, *reset* kamera, bandingkan foto asli, dan tombol kontak UMKM).
 
@@ -103,7 +103,7 @@ Titik temu antara jalur data/aset, sistem 3D, dan antarmuka:
 ---
 
 ### Tahap 5: Publikasi & Luaran Akhir (*Finish*)
-- **Publikasi Publik:** *Deploy* aplikasi dan halaman portofolio ke tautan publik (GitHub Pages / Vercel), lalu membagikan akses repositori GitHub kepada dosen pengampu (`wijay.cs@gmail.com`).
+- **Publikasi Publik:** *Deploy* aplikasi ke tautan publik (GitHub Pages / Vercel), lalu membagikan akses repositori GitHub kepada dosen pengampu (`wijay.cs@gmail.com`).
 - **Video Demo:** Merekam video demo aplikasi berdurasi **60–90 detik** dan menyimpan tautan/berkasnya di `docs/laporan/`.
 - **Laporan Akhir & Presentasi:** Menyusun laporan akhir pengerjaan FP dan slide presentasi di `docs/laporan/`.
 - **Kelengkapan Dokumentasi & Tata Kelola:**
