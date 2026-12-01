@@ -221,9 +221,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.26rem 0.7rem;
+  padding: 0.24rem 0.68rem;
   border-radius: var(--radius-pill);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   white-space: nowrap;
   background: rgba(255, 255, 255, 0.94);
@@ -234,23 +234,23 @@
 .badge-ok {
   background: var(--status-ok-bg);
   color: var(--status-ok);
-  border-color: #a9d4b9;
+  border-color: #d6c8b6;
 }
 
 .badge-warn {
   background: var(--status-warn-bg);
   color: var(--status-warn);
-  border-color: #dec9a4;
+  border-color: #ddd1c1;
 }
 
 .preview-banner {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  color: var(--text-secondary);
-  border-radius: var(--radius-sm);
-  padding: 0.72rem 1rem;
-  font-size: 0.86rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 0;
+  padding: 0 0 0.75rem;
+  font-size: 0.84rem;
   margin-bottom: 1.5rem;
   display: flex;
   flex-wrap: wrap;
