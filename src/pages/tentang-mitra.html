@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Mitra — Katalog Batik Tin Gundih 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body data-root="../../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>
+          Batik Tin Gundih 3D
+          <span class="brand-sub">Katalog Digital UMKM</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" data-site-nav aria-label="Navigasi utama">
+        <a class="nav-link" href="../../index.html">Beranda</a>
+        <a class="nav-link" href="./katalog.html">Katalog</a>
+        <a class="nav-link" href="./detail.html">Penampil 3D</a>
+        <a class="nav-link" href="./tentang-mitra.html" aria-current="page">Tentang Mitra</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">Mitra UMKM</span>
+        <h1>Kampung Batik Tin Gundih</h1>
+        <p>Profil singkat pengrajin, lokasi sentra batik, dokumentasi kegiatan, dan saluran kontak resmi untuk menanyakan ketersediaan produk.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 2rem;">
+      <div class="container two-col">
+        <article class="surface-card">
+          <span class="eyebrow">Profil Singkat</span>
+          <h2 style="font-size: 1.4rem; margin: 0.35rem 0 0.75rem;">Mengenal Kampung Batik Tin Gundih</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 0.85rem;">
+            Kampung Batik Tin Gundih merupakan UMKM pengrajin batik lokal yang memproduksi berbagai lembar kain batik
+            dengan karakter motif khas. Katalog 3D ini dikembangkan sebagai media pendukung agar calon pembeli dapat
+            mengenali detail motif, bahan, dan cerita produk sebelum menghubungi pengrajin secara langsung.
+          </p>
+          <p style="color: var(--text-secondary);">
+            Informasi profil lengkap, sejarah singkat, dan dokumentasi resmi akan diperbarui sesuai hasil validasi akhir pada
+            <code>docs/validasi-mitra.md</code>.
+          </p>
+        </article>
+
+        <article class="surface-card" id="kontak">
+          <span class="eyebrow">Kontak &amp; Lokasi</span>
+          <h2 style="font-size: 1.4rem; margin: 0.35rem 0 0.75rem;">Hubungi Pengrajin</h2>
+          <dl class="spec-list" style="grid-template-columns: 1fr; border-bottom: 0; padding-bottom: 0;">
+            <div class="spec-item">
+              <dt>Nama Mitra</dt>
+              <dd>Kampung Batik Tin Gundih</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Alamat</dt>
+              <dd>Kelurahan Gundih, Surabaya *(detail alamat lengkap diisi sesuai verifikasi mitra)*</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Kontak WhatsApp Resmi</dt>
+              <dd>*(Diisi setelah konfirmasi nomor resmi pada <code>docs/validasi-mitra.md</code>)*</dd>
+            </div>
+          </dl>
+          <div style="margin-top: 1.25rem;">
+            <a class="btn btn-primary" href="./katalog.html">Pilih Produk di Katalog</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="surface-card">
+          <span class="eyebrow">Dokumentasi &amp; Lokasi</span>
+          <h2 style="font-size: 1.35rem; margin: 0.35rem 0 1rem;">Galeri Dokumentasi Mitra</h2>
+          <div class="media-placeholder">
+            <strong>Ruang Foto Dokumentasi &amp; Peta Lokasi</strong>
+            <p style="max-width: 52ch; font-size: 0.88rem;">
+              Foto dokumentasi hasil kunjungan mitra yang telah mendapat izin akan ditempatkan di
+              <code>assets/photos/</code> dan ditampilkan pada bagian ini bersama sematan Google Maps.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: 0;">
+        <span>Kelompok 10 &middot; Grafika Komputer 2026</span>
+        <a href="./katalog.html">Lihat Katalog Produk &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/ui/nav.js" defer></script>
+</body>
+</html>

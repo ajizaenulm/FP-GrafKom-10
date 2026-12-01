@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Produk &amp; Konfigurator 3D — Katalog Batik Tin Gundih 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body data-root="../../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>
+          Batik Tin Gundih 3D
+          <span class="brand-sub">Katalog Digital UMKM</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" data-site-nav aria-label="Navigasi utama">
+        <a class="nav-link" href="../../index.html">Beranda</a>
+        <a class="nav-link" href="./katalog.html">Katalog</a>
+        <a class="nav-link" href="./detail.html" aria-current="page">Penampil 3D</a>
+        <a class="nav-link" href="./tentang-mitra.html">Tentang Mitra</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top: 1.75rem;" data-detail-root>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="./katalog.html">Katalog</a>
+        <span aria-hidden="true">/</span>
+        <span data-breadcrumb-title>Detail Produk</span>
+      </nav>
+
+      <div class="preview-banner" data-preview-banner hidden>
+        <span><strong>Mode Pratinjau Struktur:</strong> Menampilkan contoh motif sementara. Data resmi akan dimuat otomatis dari <code>data/products.json</code>.</span>
+      </div>
+
+      <div class="configurator-layout">
+        <!-- Left Stage: 3D Fabric Configurator & Real Photo Comparison -->
+        <section class="viewer-panel" aria-label="Area visualisasi produk 3D">
+          <div class="viewer-topbar">
+            <span class="badge" data-webgl-badge>Memeriksa WebGL...</span>
+
+            <div class="mode-switch" role="group" aria-label="Pilih mode tampilan">
+              <button type="button" class="mode-btn is-active" data-mode-3d>Tampilan 3D</button>
+              <button type="button" class="mode-btn" data-mode-photo>Foto Asli</button>
+            </div>
+          </div>
+
+          <div class="viewer-stage">
+            <canvas class="viewer-canvas" id="batik-3d-canvas" data-viewer-canvas></canvas>
+
+            <div class="viewer-placeholder" data-viewer-placeholder>
+              <img data-placeholder-swatch alt="Pratinjau tekstur kain" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--border);">
+              <h3>Kanvas 3D Siap Terhubung</h3>
+              <p>
+                Tahap integrasi modul Three.js (<code>src/js/three/index.js</code>) akan merender
+                <code data-placeholder-model>assets/models/kain.glb</code> langsung di kanvas ini.
+                Gunakan tombol <strong>Foto Asli</strong> untuk membandingkan tampilan produk.
+              </p>
+            </div>
+
+            <div class="photo-stage" data-photo-stage hidden>
+              <img data-photo-img alt="Foto produk asli">
+              <p style="font-size: 0.82rem; color: var(--text-secondary); text-align: center;" data-photo-caption></p>
+            </div>
+          </div>
+
+          <div class="viewer-controls" data-viewer-controls>
+            <div class="control-group">
+              <button type="button" class="btn btn-secondary btn-sm" data-zoom-in data-3d-only>Zoom +</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-zoom-out data-3d-only>Zoom &minus;</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-auto-rotate data-3d-only aria-pressed="false">Putar Otomatis</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-reset-view data-3d-only>Reset</button>
+            </div>
+
+            <div class="control-group">
+              <label class="scale-control">
+                <span>Skala</span>
+                <input type="range" min="0.7" max="1.4" step="0.05" value="1" data-scale-input data-3d-only>
+                <span data-scale-value>100%</span>
+              </label>
+              <button type="button" class="btn btn-ghost btn-sm" data-toggle-fallback>Uji Fallback Foto</button>
+            </div>
+          </div>
+
+          <div class="viewer-status-bar">
+            <span data-status-model>Model: assets/models/kain.glb</span>
+            <span data-status-note></span>
+          </div>
+        </section>
+
+        <!-- Right Panel: Swatch Configurator, Specs, Story & Inquiry Summary -->
+        <aside class="info-panel" aria-label="Informasi dan pilihan produk">
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <span class="product-code" data-product-code>-</span>
+              <span class="badge" data-product-status>-</span>
+            </div>
+            <h1 data-product-title>Memuat produk...</h1>
+            <div class="info-price" data-product-price>-</div>
+          </div>
+
+          <div>
+            <div class="swatch-section-title">Pilih Motif Batik</div>
+            <div class="swatch-list" data-swatch-list></div>
+          </div>
+
+          <div>
+            <label class="swatch-section-title" for="model-select" style="display: block;">Model Pratinjau (.glb)</label>
+            <select id="model-select" class="search-input" style="max-width: 100%; width: 100%;" data-model-select>
+              <option value="assets/models/kain.glb">Lembar Kain 3D (Utama)</option>
+              <option value="assets/models/shirt_sketchfab.glb">Kemeja (Pengembangan Lanjutan)</option>
+              <option value="assets/models/blue_blouse.glb">Blus (Pengembangan Lanjutan)</option>
+              <option value="assets/models/dress_sketchfab.glb">Gaun (Pengembangan Lanjutan)</option>
+              <option value="assets/models/totebag_dns.glb">Totebag (Pengembangan Lanjutan)</option>
+            </select>
+          </div>
+
+          <dl class="spec-list">
+            <div class="spec-item">
+              <dt>Bahan</dt>
+              <dd data-product-bahan>-</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Teknik</dt>
+              <dd data-product-teknik>-</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Dimensi</dt>
+              <dd data-product-dimensi>-</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Ketersediaan</dt>
+              <dd data-product-ketersediaan>-</dd>
+            </div>
+          </dl>
+
+          <div class="story-box">
+            <div class="swatch-section-title">Cerita &amp; Filosofi Motif</div>
+            <p data-product-cerita>-</p>
+          </div>
+
+          <div class="inquiry-box">
+            <div class="swatch-section-title" style="margin-bottom: 0;">Ringkasan Pesan ke Mitra</div>
+            <p class="inquiry-summary" data-inquiry-summary>-</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <a class="btn btn-primary" style="flex: 1;" href="./tentang-mitra.html#kontak" data-inquiry-btn>Tanyakan Produk</a>
+              <button type="button" class="btn btn-secondary" data-copy-inquiry>Salin Pesan</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: 0;">
+        <span>Kelompok 10 &middot; Grafika Komputer 2026</span>
+        <a href="./katalog.html">&larr; Kembali ke Katalog</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/ui/nav.js" defer></script>
+  <script src="../js/ui/data-service.js" defer></script>
+  <script src="../js/ui/viewer-bridge.js" defer></script>
+  <script src="../js/ui/detail-ui.js" defer></script>
+</body>
+</html>
