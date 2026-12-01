@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Katalog dan eksplorasi batik Kampung Batik Tin Gundih dalam 3D.">
+  <title>Tin Gundih 3D</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html">Tin Gundih 3D</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#katalog">Katalog</a>
+      <a href="./portfolio.html">Portofolio</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Kampung Batik Tin Gundih Surabaya</p>
+      <h1>Jelajahi batik dalam tiga dimensi</h1>
+      <p>Pilih produk untuk melihat motif, foto asli, dan bentuk kain.</p>
+    </section>
+    <p id="app-status" role="status" aria-live="polite">Memuat katalog…</p>
+    <section class="workspace" aria-label="Eksplorasi produk">
+      <section id="katalog" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">Katalog batik</h2>
+        <div id="product-list" class="product-list"></div>
+      </section>
+      <section aria-labelledby="viewer-heading">
+        <h2 id="viewer-heading">Tampilan 3D</h2>
+        <div id="viewer" class="viewer" aria-label="Penampil model kain 3D"></div>
+        <p id="viewer-status" role="status" aria-live="polite">Menyiapkan penampil 3D…</p>
+        <div class="controls" role="group" aria-label="Kontrol model">
+          <button id="reset-view" type="button" disabled>Reset tampilan</button>
+          <button id="rotate-x" type="button" disabled>Putar vertikal 90°</button>
+          <button id="rotate-y" type="button" disabled>Putar horizontal 90°</button>
+        </div>
+        <p class="hint">Geser untuk memutar kamera. Gunakan scroll atau pinch untuk mengatur jarak.</p>
+      </section>
+      <section id="product-details" aria-live="polite" aria-label="Informasi produk">
+        <h2>Informasi produk</h2>
+        <p>Pilih produk dari katalog.</p>
+      </section>
+    </section>
+  </main>
+  <footer><p>Proyek Grafika Komputer · Tin Gundih 3D</p></footer>
+</body>
+</html>
