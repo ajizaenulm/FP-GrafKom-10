@@ -292,15 +292,11 @@
       }
 
       if (this.el.webglBadge) {
-        if (showPhoto) {
-          this.el.webglBadge.className = "badge";
-          this.el.webglBadge.textContent = "Foto Produk Asli";
-        } else {
-          this.el.webglBadge.className = "badge badge-ok";
-          this.el.webglBadge.textContent = has3DModule
-            ? "Tampilan 3D Interaktif"
-            : "Tampilan Kain 3D";
-        }
+        const motifName = this.currentProduct ? this.currentProduct.nama : "Kain Batik";
+        this.el.webglBadge.className = "viewer-mode-label";
+        this.el.webglBadge.textContent = showPhoto
+          ? `${motifName}, Foto Asli`
+          : `${motifName}, ${this.currentModelLabel}`;
       }
 
       if (this.el.canvas) {
