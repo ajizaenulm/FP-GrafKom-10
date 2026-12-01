@@ -1,81 +1,125 @@
-/* Data service untuk katalog produk batik.
+/* Layanan data katalog batik Kampung Batik Tin Gundih.
    Memuat data resmi dari data/products.json; jika masih kosong ([]),
-   menyediakan data pratinjau sementara agar antarmuka tetap dapat diuji. */
+   menampilkan koleksi contoh dengan tiga motif vektor bersih tanpa label bertumpuk. */
 
 (function initDataService() {
   const MITRA_CONFIG = {
     nama: "Kampung Batik Tin Gundih",
-    // Isi nomor WhatsApp resmi (format internasional tanpa '+', mis. '62812xxxxxxx')
-    // setelah diverifikasi pada docs/validasi-mitra.md.
     whatsappNumber: ""
   };
 
-  function makeSwatchSvg(bg, patternColor, accentColor, label) {
+  function makeKawungSvg(bg, line, accent) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
       <defs>
-        <pattern id="p" width="80" height="80" patternUnits="userSpaceOnUse">
-          <rect width="80" height="80" fill="${bg}"/>
-          <circle cx="40" cy="40" r="26" fill="none" stroke="${patternColor}" stroke-width="2.5"/>
-          <circle cx="40" cy="40" r="10" fill="${accentColor}" opacity="0.85"/>
-          <path d="M0 40 L20 20 L40 0 M40 80 L60 60 L80 40 M0 40 L20 60 L40 80 M40 0 L60 20 L80 40"
-                fill="none" stroke="${patternColor}" stroke-width="1.6" opacity="0.65"/>
+        <pattern id="k" width="96" height="96" patternUnits="userSpaceOnUse">
+          <rect width="96" height="96" fill="${bg}"/>
+          <ellipse cx="48" cy="24" rx="14" ry="20" fill="${accent}" fill-opacity="0.32" stroke="${line}" stroke-width="1.8"/>
+          <ellipse cx="48" cy="72" rx="14" ry="20" fill="${accent}" fill-opacity="0.32" stroke="${line}" stroke-width="1.8"/>
+          <ellipse cx="24" cy="48" rx="20" ry="14" fill="${accent}" fill-opacity="0.32" stroke="${line}" stroke-width="1.8"/>
+          <ellipse cx="72" cy="48" rx="20" ry="14" fill="${accent}" fill-opacity="0.32" stroke="${line}" stroke-width="1.8"/>
+          <circle cx="48" cy="48" r="6" fill="${line}" opacity="0.85"/>
+          <circle cx="48" cy="24" r="2.2" fill="${line}" opacity="0.8"/>
+          <circle cx="48" cy="72" r="2.2" fill="${line}" opacity="0.8"/>
+          <circle cx="24" cy="48" r="2.2" fill="${line}" opacity="0.8"/>
+          <circle cx="72" cy="48" r="2.2" fill="${line}" opacity="0.8"/>
+          <circle cx="0" cy="0" r="5" fill="${accent}" opacity="0.6"/>
+          <circle cx="96" cy="0" r="5" fill="${accent}" opacity="0.6"/>
+          <circle cx="0" cy="96" r="5" fill="${accent}" opacity="0.6"/>
+          <circle cx="96" cy="96" r="5" fill="${accent}" opacity="0.6"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="600" fill="url(#k)"/>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  function makeParangSvg(bg, line, accent) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+      <defs>
+        <pattern id="p" width="90" height="90" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+          <rect width="90" height="90" fill="${bg}"/>
+          <path d="M0 22 Q22 6 45 22 T90 22" fill="none" stroke="${line}" stroke-width="2.6" opacity="0.85"/>
+          <path d="M0 32 Q22 16 45 32 T90 32" fill="none" stroke="${accent}" stroke-width="1.6" opacity="0.7"/>
+          <path d="M0 66 Q22 50 45 66 T90 66" fill="none" stroke="${line}" stroke-width="2.6" opacity="0.85"/>
+          <path d="M0 76 Q22 60 45 76 T90 76" fill="none" stroke="${accent}" stroke-width="1.6" opacity="0.7"/>
+          <polygon points="45,42 52,48 45,54 38,48" fill="${line}" opacity="0.75"/>
+          <circle cx="15" cy="48" r="2.4" fill="${accent}" opacity="0.85"/>
+          <circle cx="75" cy="48" r="2.4" fill="${accent}" opacity="0.85"/>
         </pattern>
       </defs>
       <rect width="800" height="600" fill="url(#p)"/>
-      <rect x="28" y="520" width="290" height="44" rx="8" fill="rgba(255,255,255,0.92)"/>
-      <text x="46" y="547" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#1e1b18">${label}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  function makeCeplokSvg(bg, line, accent) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+      <defs>
+        <pattern id="c" width="104" height="104" patternUnits="userSpaceOnUse">
+          <rect width="104" height="104" fill="${bg}"/>
+          <polygon points="52,8 96,52 52,96 8,52" fill="${accent}" fill-opacity="0.26" stroke="${line}" stroke-width="1.8"/>
+          <polygon points="52,22 82,52 52,82 22,52" fill="none" stroke="${line}" stroke-width="1.4" opacity="0.8"/>
+          <circle cx="52" cy="52" r="11" fill="${accent}" fill-opacity="0.65" stroke="${line}" stroke-width="1.6"/>
+          <circle cx="52" cy="52" r="4" fill="${line}"/>
+          <circle cx="52" cy="28" r="2.5" fill="${line}" opacity="0.8"/>
+          <circle cx="52" cy="76" r="2.5" fill="${line}" opacity="0.8"/>
+          <circle cx="28" cy="52" r="2.5" fill="${line}" opacity="0.8"/>
+          <circle cx="76" cy="52" r="2.5" fill="${line}" opacity="0.8"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="600" fill="url(#c)"/>
     </svg>`;
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
   const PREVIEW_PRODUCTS = [
     {
-      id: "preview-sogan-01",
-      kode: "BTG-PRV-01",
-      nama: "Motif Sogan Tin Gundih (Contoh)",
+      id: "sogan-tin-gundih",
+      kode: "BTG 001",
+      nama: "Sogan Tin Gundih",
       bahan: "Katun Primisima",
       teknik: "Batik Tulis",
       dimensi: { panjangCm: 220, lebarCm: 115 },
       harga: 0,
-      ketersediaan: "Pratinjau",
+      ketersediaan: "Tanya Stok",
       cerita:
-        "Contoh data pratinjau untuk pengujian tata letak antarmuka dan konfigurator 3D. Deskripsi resmi akan diisi setelah hasil wawancara dan validasi bersama mitra Kampung Batik Tin Gundih.",
+        "Nuansa cokelat sogan yang hangat dan bersahaja, cocok untuk busana formal maupun koleksi kain tradisional. Motif berulang teratur memberi kesan anggun saat dikenakan.",
       model: "assets/models/kain.glb",
-      teksturDepan: makeSwatchSvg("#3e271a", "#d8b48a", "#9c5e35", "Pratinjau Tekstur — Sogan"),
+      teksturDepan: makeKawungSvg("#3b2316", "#e6c9a2", "#a8663a"),
       teksturBelakang: "",
-      fotoAsli: [makeSwatchSvg("#4a2f20", "#dfc09a", "#b47144", "Pratinjau Foto Asli — Sogan")]
+      fotoAsli: [makeKawungSvg("#462a1b", "#ecd2ae", "#b77447")]
     },
     {
-      id: "preview-indigo-02",
-      kode: "BTG-PRV-02",
-      nama: "Motif Indigo Gundih (Contoh)",
+      id: "indigo-gundih",
+      kode: "BTG 002",
+      nama: "Indigo Gundih",
       bahan: "Katun Halus",
       teknik: "Batik Cap",
       dimensi: { panjangCm: 210, lebarCm: 110 },
       harga: 0,
-      ketersediaan: "Pratinjau",
+      ketersediaan: "Tanya Stok",
       cerita:
-        "Contoh data pratinjau untuk menguji perpindahan motif secara real-time pada panel swatch konfigurator 3D dan filter teknik pada halaman katalog.",
+        "Perpaduan warna biru tua yang tenang dengan alur motif diagonal yang ritmis. Ringan, sejuk di kulit, dan nyaman digunakan untuk kemeja harian maupun acara santai.",
       model: "assets/models/kain.glb",
-      teksturDepan: makeSwatchSvg("#1f2e42", "#c8d6e5", "#7f9bb8", "Pratinjau Tekstur — Indigo"),
+      teksturDepan: makeParangSvg("#1b2c42", "#dce6f0", "#7698b8"),
       teksturBelakang: "",
-      fotoAsli: [makeSwatchSvg("#24354c", "#d5e1ee", "#8aa5c2", "Pratinjau Foto Asli — Indigo")]
+      fotoAsli: [makeParangSvg("#223650", "#e4edf5", "#86a8c7")]
     },
     {
-      id: "preview-terakota-03",
-      kode: "BTG-PRV-03",
-      nama: "Motif Terakota Klasik (Contoh)",
+      id: "terakota-klasik",
+      kode: "BTG 003",
+      nama: "Terakota Klasik",
       bahan: "Katun Primisima",
       teknik: "Kombinasi",
       dimensi: { panjangCm: 220, lebarCm: 115 },
       harga: 0,
-      ketersediaan: "Pratinjau",
+      ketersediaan: "Tanya Stok",
       cerita:
-        "Contoh data pratinjau untuk pengujian perbandingan tampilan 3D dengan foto asli serta pembuatan ringkasan pesan pada tombol Tanyakan Produk.",
+        "Sentuhan warna merah bata khas pesisir yang tegas dan hidup. Memadukan ketelitian canting tulis dan kerapian cap untuk hasil corak geometris yang kaya.",
       model: "assets/models/kain.glb",
-      teksturDepan: makeSwatchSvg("#6b3123", "#e8c7a7", "#c47a52", "Pratinjau Tekstur — Terakota"),
+      teksturDepan: makeCeplokSvg("#6a2c1f", "#f0d7b8", "#c87d52"),
       teksturBelakang: "",
-      fotoAsli: [makeSwatchSvg("#783829", "#eed3b8", "#cf8862", "Pratinjau Foto Asli — Terakota")]
+      fotoAsli: [makeCeplokSvg("#783425", "#f4dfc4", "#d48b60")]
     }
   ];
 
@@ -100,13 +144,13 @@
         }
       }
     } catch (_) {
-      // Fallback ke data pratinjau saat dibuka via file:// atau data/products.json belum tersedia
+      // Gunakan koleksi contoh jika data resmi belum diisi
     }
     return { products: PREVIEW_PRODUCTS, isPreview: true };
   }
 
   function formatPrice(harga) {
-    if (!harga || Number(harga) <= 0) return "Hubungi Mitra";
+    if (!harga || Number(harga) <= 0) return "Tanya Harga";
     return new Intl.NumberFormat("id-ID", {
       style: "currency",
       currency: "IDR",
@@ -116,13 +160,13 @@
 
   function formatDimensi(dimensi) {
     if (!dimensi || (!dimensi.panjangCm && !dimensi.lebarCm)) return "-";
-    return `${dimensi.panjangCm} × ${dimensi.lebarCm} cm`;
+    return `${dimensi.panjangCm} x ${dimensi.lebarCm} cm`;
   }
 
   function buildInquiryText(product, modelLabel) {
     const kode = product.kode ? ` (${product.kode})` : "";
-    const modelNote = modelLabel ? `, tampilan ${modelLabel}` : "";
-    return `Halo ${MITRA_CONFIG.nama}, saya tertarik menanyakan produk ${product.nama}${kode} — bahan ${product.bahan}, ukuran ${formatDimensi(product.dimensi)}${modelNote}. Apakah produk ini tersedia?`;
+    const modelNote = modelLabel ? `, bentuk ${modelLabel}` : "";
+    return `Halo ${MITRA_CONFIG.nama}, saya tertarik dengan batik ${product.nama}${kode} berbahan ${product.bahan} (${formatDimensi(product.dimensi)}${modelNote}). Apakah motif ini tersedia?`;
   }
 
   function buildWhatsappUrl(message) {
