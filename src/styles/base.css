@@ -19,10 +19,10 @@
   --accent-hover: #56301a;
   --accent-active: #442513;
   --accent-soft: #f5eae1;
-  --status-ok: #225436;
-  --status-ok-bg: #e7f3ec;
-  --status-warn: #6b4312;
-  --status-warn-bg: #f6efe2;
+  --status-ok: #4d3522;
+  --status-ok-bg: #efe6da;
+  --status-warn: #5a4632;
+  --status-warn-bg: #f3ece1;
 
   --radius-sm: 8px;
   --radius-md: 12px;
