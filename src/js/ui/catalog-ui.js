@@ -41,10 +41,10 @@
         <div class="product-body">
           <span class="product-code">${product.kode || "-"}</span>
           <h3 class="product-title">${product.nama}</h3>
-          <p class="product-specs">${product.bahan || "-"} &middot; ${DS.formatDimensi(product.dimensi)}</p>
+          <p class="product-specs">${product.bahan || "-"}, ukuran ${DS.formatDimensi(product.dimensi)}</p>
           <div class="product-footer">
             <span class="product-price">${DS.formatPrice(product.harga)}</span>
-            <a class="btn btn-secondary btn-sm" href="${detailUrl(product.id)}">Lihat 3D &amp; Detail</a>
+            <a class="btn btn-secondary btn-sm" href="${detailUrl(product.id)}">Lihat Detail</a>
           </div>
         </div>
       </article>
@@ -70,13 +70,13 @@
     }
 
     if (countEl) {
-      countEl.textContent = `Menampilkan ${filtered.length} dari ${products.length} produk`;
+      countEl.textContent = `Menampilkan ${filtered.length} dari ${products.length} koleksi batik`;
     }
 
     if (filtered.length === 0) {
       grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
-          <p><strong>Produk tidak ditemukan.</strong> Coba ubah kata kunci pencarian atau pilih filter teknik lainnya.</p>
+          <p><strong>Motif tidak ditemukan.</strong> Coba gunakan kata kunci lain atau pilih kategori teknik berbeda.</p>
         </div>
       `;
       return;
@@ -95,7 +95,11 @@
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       activeTeknik = btn.dataset.filterTeknik || "Semua";
-      filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+      filterButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       render();
     });
   });
