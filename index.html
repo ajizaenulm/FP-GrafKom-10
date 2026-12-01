@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Batik Tin Gundih 3D — Beranda</title>
+  <meta name="description" content="Katalog digital berbasis web dengan visualisasi kain batik tiga dimensi interaktif untuk UMKM Kampung Batik Tin Gundih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+  <link rel="stylesheet" href="./src/styles/pages.css">
+</head>
+<body data-root="./">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>
+          Batik Tin Gundih 3D
+          <span class="brand-sub">Katalog Digital UMKM</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" data-site-nav aria-label="Navigasi utama">
+        <a class="nav-link" href="./index.html" aria-current="page">Beranda</a>
+        <a class="nav-link" href="./src/pages/katalog.html">Katalog</a>
+        <a class="nav-link" href="./src/pages/detail.html">Penampil 3D</a>
+        <a class="nav-link" href="./src/pages/tentang-mitra.html">Tentang Mitra</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Kampung Batik Tin Gundih</span>
+          <h1>Eksplorasi Motif Batik dalam Tampilan Kain 3D Interaktif</h1>
+          <p class="hero-desc">
+            Katalog web untuk membantu calon pembeli mengamati detail motif, lipatan kain, spesifikasi bahan,
+            dan cerita produk batik dari berbagai arah, dilengkapi foto asli serta tautan kontak langsung ke pengrajin.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./src/pages/katalog.html">Lihat Katalog Batik</a>
+            <a class="btn btn-secondary" href="./src/pages/detail.html">Buka Konfigurator 3D</a>
+          </div>
+        </div>
+
+        <div class="hero-preview-card">
+          <div class="hero-preview-stage">
+            <svg width="260" height="190" viewBox="0 0 260 190" fill="none" aria-label="Ilustrasi lembar kain batik 3D">
+              <defs>
+                <linearGradient id="fabricShade" x1="0" y1="0" x2="1" y2="0.4">
+                  <stop offset="0%" stop-color="#6e3f24"/>
+                  <stop offset="35%" stop-color="#8b5536"/>
+                  <stop offset="58%" stop-color="#5a321b"/>
+                  <stop offset="82%" stop-color="#7c4a2d"/>
+                  <stop offset="100%" stop-color="#4d2915"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="130" cy="172" rx="88" ry="10" fill="#d8cfc1"/>
+              <path d="M44 26 C72 16, 102 36, 130 24 C158 14, 188 34, 216 24 L208 154 C182 164, 154 146, 128 156 C100 166, 72 148, 52 156 Z" fill="url(#fabricShade)" stroke="#472614" stroke-width="1.5"/>
+              <path d="M98 28 C96 72, 92 114, 90 154" stroke="rgba(255,244,230,0.22)" stroke-width="2"/>
+              <path d="M160 24 C158 68, 154 112, 152 152" stroke="rgba(255,244,230,0.18)" stroke-width="2"/>
+              <circle cx="80" cy="70" r="10" stroke="#e4c59e" stroke-width="1.3" opacity="0.75"/>
+              <circle cx="130" cy="92" r="12" stroke="#e4c59e" stroke-width="1.3" opacity="0.8"/>
+              <circle cx="178" cy="74" r="10" stroke="#e4c59e" stroke-width="1.3" opacity="0.75"/>
+              <circle cx="106" cy="126" r="9" stroke="#e4c59e" stroke-width="1.2" opacity="0.7"/>
+              <circle cx="158" cy="122" r="9" stroke="#e4c59e" stroke-width="1.2" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="hero-preview-caption">
+            <span>Model: <strong>kain.glb</strong> &middot; Rotasi 360&deg; &amp; PBR</span>
+            <a class="btn btn-secondary btn-sm" href="./src/pages/detail.html">Coba 3D</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Fitur Utama</span>
+            <h2>Dirancang untuk Eksplorasi Kain yang Akurat</h2>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-num">01</div>
+            <h3>Inspeksi 360&deg; &amp; Zoom</h3>
+            <p>Putar lembar kain secara horizontal maupun vertikal, ubah skala tampilan, dan kembalikan kamera ke posisi awal kapan saja.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">02</div>
+            <h3>Material &amp; Pencahayaan PBR</h3>
+            <p>Konfigurasi <code>MeshStandardMaterial</code> dan pencahayaan atas-samping menjaga warna motif mendekati foto asli.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">03</div>
+            <h3>Bandingkan Foto Asli</h3>
+            <p>Beralih cepat antara tampilan 3D dan foto produk asli, lengkap dengan <em>fallback</em> otomatis bila perangkat tidak mendukung WebGL.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">04</div>
+            <h3>Tanyakan Langsung ke UMKM</h3>
+            <p>Ringkasan kode dan nama motif disiapkan otomatis agar pengunjung dapat langsung menghubungi pengrajin.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Koleksi Pilihan</span>
+            <h2>Katalog Batik Tin Gundih</h2>
+            <p class="section-lead">Pilih produk untuk membuka penampil kain 3D, membaca filosofi motif, dan melihat foto produk asli.</p>
+          </div>
+          <a class="btn btn-secondary" href="./src/pages/katalog.html">Lihat Semua Katalog</a>
+        </div>
+
+        <div class="preview-banner" data-preview-banner hidden>
+          <span><strong>Mode Pratinjau Struktur:</strong> Menampilkan contoh motif sementara. Data resmi akan tampil otomatis setelah <code>data/products.json</code> diisi dari hasil validasi mitra.</span>
+        </div>
+
+        <div class="product-grid" data-catalog-grid data-limit="3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">Katalog Batik Tin Gundih 3D</div>
+          <p>Final Project Grafika Komputer Kelas F 2026 — Kelompok 10. Visualisasi kain batik 3D berbasis web untuk mendukung promosi UMKM lokal.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Halaman</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Beranda</a></li>
+            <li><a href="./src/pages/katalog.html">Katalog Produk</a></li>
+            <li><a href="./src/pages/detail.html">Penampil 3D</a></li>
+            <li><a href="./src/pages/tentang-mitra.html">Tentang Mitra</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Referensi AMT</div>
+          <ul class="footer-links">
+            <li><a href="https://www.bandicootimaging.com/resources/3d-fabric-configurator" target="_blank" rel="noopener noreferrer">Bandicoot Imaging 3D Fabric</a></li>
+            <li><a href="https://wewear.tech/en/3d-configurator" target="_blank" rel="noopener noreferrer">We Wear 3D Configurator</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Kelompok 10 &middot; Grafika Komputer 2026</span>
+        <span>Mitra: Kampung Batik Tin Gundih</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./src/js/ui/nav.js" defer></script>
+  <script src="./src/js/ui/data-service.js" defer></script>
+  <script src="./src/js/ui/catalog-ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Produk — Katalog Batik Tin Gundih 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body data-root="../../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>
+          Batik Tin Gundih 3D
+          <span class="brand-sub">Katalog Digital UMKM</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" data-site-nav aria-label="Navigasi utama">
+        <a class="nav-link" href="../../index.html">Beranda</a>
+        <a class="nav-link" href="./katalog.html" aria-current="page">Katalog</a>
+        <a class="nav-link" href="./detail.html">Penampil 3D</a>
+        <a class="nav-link" href="./tentang-mitra.html">Tentang Mitra</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">Koleksi UMKM</span>
+        <h1>Katalog Batik Tin Gundih</h1>
+        <p>Cari motif berdasarkan nama, kode produk, bahan, atau teknik pembuatan, lalu buka tampilan 3D untuk mengamati detail kain.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 2rem;">
+      <div class="container">
+        <div class="preview-banner" data-preview-banner hidden>
+          <span><strong>Mode Pratinjau Struktur:</strong> Menampilkan contoh motif sementara sampai <code>data/products.json</code> diisi data resmi hasil validasi mitra.</span>
+        </div>
+
+        <div class="filter-bar">
+          <label class="sr-only" for="catalog-search">Cari motif batik</label>
+          <input id="catalog-search" class="search-input" type="search" placeholder="Cari motif, kode, atau bahan..." data-catalog-search>
+
+          <div class="filter-pills" role="group" aria-label="Filter teknik batik">
+            <button type="button" class="filter-pill is-active" data-filter-teknik="Semua">Semua</button>
+            <button type="button" class="filter-pill" data-filter-teknik="Batik Tulis">Batik Tulis</button>
+            <button type="button" class="filter-pill" data-filter-teknik="Batik Cap">Batik Cap</button>
+            <button type="button" class="filter-pill" data-filter-teknik="Kombinasi">Kombinasi</button>
+          </div>
+        </div>
+
+        <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1rem;" data-catalog-count></p>
+        <div class="product-grid" data-catalog-grid></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: 0;">
+        <span>Kelompok 10 &middot; Grafika Komputer 2026</span>
+        <a href="./tentang-mitra.html">Tentang Mitra &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/ui/nav.js" defer></script>
+  <script src="../js/ui/data-service.js" defer></script>
+  <script src="../js/ui/catalog-ui.js" defer></script>
+</body>
+</html>
