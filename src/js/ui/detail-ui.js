@@ -18,12 +18,13 @@
   if (!activeProduct) return;
 
   const bridge = new window.BatikViewerBridge({
+    stage: document.querySelector("[data-viewer-stage]"),
     btn3D: document.querySelector("[data-mode-3d]"),
     btnPhoto: document.querySelector("[data-mode-photo]"),
     webglBadge: document.querySelector("[data-webgl-badge]"),
     canvas: document.querySelector("[data-viewer-canvas]"),
     placeholder: document.querySelector("[data-viewer-placeholder]"),
-    placeholderModel: document.querySelector("[data-placeholder-model]"),
+    previewFrame: document.querySelector("[data-preview-cloth-frame]"),
     placeholderSwatch: document.querySelector("[data-placeholder-swatch]"),
     photoStage: document.querySelector("[data-photo-stage]"),
     photoImg: document.querySelector("[data-photo-img]"),
@@ -32,7 +33,6 @@
     scaleInput: document.querySelector("[data-scale-input]"),
     scaleValue: document.querySelector("[data-scale-value]"),
     autoRotateBtn: document.querySelector("[data-auto-rotate]"),
-    fallbackToggleBtn: document.querySelector("[data-toggle-fallback]"),
     statusModel: document.querySelector("[data-status-model]"),
     statusNote: document.querySelector("[data-status-note]")
   });
@@ -56,9 +56,9 @@
   };
 
   function getSelectedModelLabel() {
-    if (!ui.modelSelect) return "Lembar Kain 3D";
+    if (!ui.modelSelect) return "Lembar Kain";
     const opt = ui.modelSelect.options[ui.modelSelect.selectedIndex];
-    return opt ? opt.textContent : "Lembar Kain 3D";
+    return opt ? opt.textContent : "Lembar Kain";
   }
 
   function renderSwatches() {
@@ -108,11 +108,11 @@
   }
 
   function renderProduct() {
-    document.title = `${activeProduct.nama} — Katalog Batik Tin Gundih 3D`;
+    document.title = `${activeProduct.nama} | Batik Tin Gundih`;
     if (ui.breadcrumbTitle) ui.breadcrumbTitle.textContent = activeProduct.nama;
     if (ui.code) ui.code.textContent = activeProduct.kode || "-";
     if (ui.status) {
-      ui.status.textContent = activeProduct.ketersediaan || "Cek Mitra";
+      ui.status.textContent = activeProduct.ketersediaan || "Tanya Stok";
       ui.status.className =
         "badge " + (activeProduct.ketersediaan === "Tersedia" ? "badge-ok" : "badge-warn");
     }
@@ -128,22 +128,23 @@
     updateInquiry();
 
     const selectedModel = ui.modelSelect ? ui.modelSelect.value : activeProduct.model;
-    bridge.setProduct(activeProduct, selectedModel);
+    bridge.setProduct(activeProduct, selectedModel, getSelectedModelLabel());
   }
 
   // Bind viewer controls
   document.querySelector("[data-mode-3d]")?.addEventListener("click", () => bridge.setViewMode("3d"));
   document.querySelector("[data-mode-photo]")?.addEventListener("click", () => bridge.setViewMode("photo"));
+  document.querySelector("[data-rotate-left]")?.addEventListener("click", () => bridge.rotateBy(-Math.PI / 12, 0));
+  document.querySelector("[data-rotate-right]")?.addEventListener("click", () => bridge.rotateBy(Math.PI / 12, 0));
   document.querySelector("[data-zoom-in]")?.addEventListener("click", () => bridge.zoomIn());
   document.querySelector("[data-zoom-out]")?.addEventListener("click", () => bridge.zoomOut());
   document.querySelector("[data-auto-rotate]")?.addEventListener("click", () => bridge.toggleAutoRotate());
   document.querySelector("[data-reset-view]")?.addEventListener("click", () => bridge.resetView());
-  document.querySelector("[data-toggle-fallback]")?.addEventListener("click", () => bridge.toggleSimulatedFallback());
   document.querySelector("[data-scale-input]")?.addEventListener("input", (e) => bridge.setScale(e.target.value));
 
   ui.modelSelect?.addEventListener("change", () => {
     updateInquiry();
-    bridge.setProduct(activeProduct, ui.modelSelect.value);
+    bridge.setProduct(activeProduct, ui.modelSelect.value, getSelectedModelLabel());
   });
 
   ui.copyInquiryBtn?.addEventListener("click", async () => {
