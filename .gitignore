@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+
+# Logs & environment
+*.log
+.env
+.env.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# Local task guidelines (not pushed to repo)
+docs/panduan-final-project.md
