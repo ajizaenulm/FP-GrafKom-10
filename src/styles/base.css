@@ -1,41 +1,48 @@
-/* Base design tokens & reset — Katalog Batik Tin Gundih 3D
-   Gaya visual: studio konfigurator kain bersih (ATM Bandicoot Imaging & We Wear)
-   dipadukan palet hangat khas batik (ivory, charcoal, sogan). */
+/* Base design tokens and reset: Batik Tin Gundih
+   Palet hangat batik (ivory, charcoal, sogan) dengan kontras WCAG 2.2 AA
+   dan pasangan tipografi Classic Elegant (Playfair Display + Inter). */
 
 :root {
-  --bg-page: #f8f5f0;
+  --bg-page: #f9f6f1;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1ece4;
-  --bg-studio: #efebe3;
-  --border: #e3dcd1;
-  --border-strong: #cfc5b6;
+  --bg-subtle: #f2ede5;
+  --bg-studio: #efeae1;
+  --border: #e6dfd5;
+  --border-strong: #cdc3b5;
+  --border-control: #8d8478;
 
-  --text-primary: #1e1b18;
-  --text-secondary: #5a534c;
-  --text-muted: #7e756c;
+  --text-primary: #1d1a17;
+  --text-secondary: #524b44;
+  --text-muted: #635b52;
 
   --accent: #6e3f24;
   --accent-hover: #56301a;
-  --accent-soft: #f3e8df;
-  --status-ok: #265c3b;
+  --accent-active: #442513;
+  --accent-soft: #f5eae1;
+  --status-ok: #225436;
   --status-ok-bg: #e7f3ec;
-  --status-warn: #7c4d12;
-  --status-warn-bg: #faf0df;
+  --status-warn: #6b4312;
+  --status-warn-bg: #f6efe2;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 2px rgba(30, 27, 24, 0.05);
-  --shadow-md: 0 6px 20px rgba(30, 27, 24, 0.07);
+  --shadow-sm: 0 1px 3px rgba(29, 26, 23, 0.05);
+  --shadow-md: 0 10px 28px rgba(29, 26, 23, 0.07);
+  --shadow-cloth: 0 22px 40px rgba(29, 26, 23, 0.16);
 
-  --font-sans: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --dur-fast: 160ms;
+  --dur-med: 260ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --container-max: 1180px;
-  --header-h: 68px;
+  --header-h: 72px;
 }
 
 *,
@@ -44,8 +51,13 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1.25rem);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -55,8 +67,10 @@ body {
   display: flex;
   flex-direction: column;
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 15.5px;
+  line-height: 1.65;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
   color: var(--text-primary);
   background-color: var(--bg-page);
 }
@@ -87,20 +101,28 @@ button {
   cursor: pointer;
 }
 
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
 h1,
 h2,
 h3,
 h4 {
   margin: 0;
-  line-height: 1.25;
+  line-height: 1.24;
   color: var(--text-primary);
+  text-wrap: balance;
 }
 
 h1,
 h2 {
   font-family: var(--font-serif);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
 p {
@@ -113,11 +135,33 @@ ol {
   padding-left: 1.25rem;
 }
 
+[id] {
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
+}
+
 .container {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 1.25rem;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
 }
 
 .sr-only {
@@ -133,11 +177,17 @@ ol {
 
 .eyebrow {
   display: inline-block;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+.text-muted-note {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 0.88em;
 }
 
 .section {
@@ -150,18 +200,18 @@ ol {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
 }
 
 .section-header h2 {
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
-  margin-top: 0.3rem;
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  margin-top: 0.35rem;
 }
 
 .section-lead {
   color: var(--text-secondary);
-  max-width: 60ch;
-  margin-top: 0.5rem;
+  max-width: 58ch;
+  margin-top: 0.55rem;
 }
 
 :focus-visible {
@@ -175,6 +225,20 @@ ol {
   }
 
   .section {
-    padding: 4.5rem 0;
+    padding: 4.75rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
