@@ -20,6 +20,8 @@ Halaman awal berada di `index.html` (root) agar langsung dapat diakses pada GitH
 Modul `src/js/three/index.js` cukup menargetkan `<canvas id="batik-3d-canvas">` dan mendaftarkan objek `window.Batik3DViewer` dengan method berikut:
 
 - `loadProduct({ product, modelUrl, textureUrl })`
+- `rotateBy({ yaw, pitch })`
+- `resize({ width, height })`
 - `setScale(scale)`
 - `zoomIn()` / `zoomOut()`
 - `setAutoRotate(enabled)`
