@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koleksi Batik | Batik Tin Gundih</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/base.css?v=6">
+  <link rel="stylesheet" href="../styles/components.css?v=6">
+  <link rel="stylesheet" href="../styles/pages.css?v=6">
+  <link rel="stylesheet" href="../styles/extras.css?v=6">
+</head>
+<body data-root="../../">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <ellipse cx="12" cy="6.5" rx="3" ry="4.5"></ellipse>
+            <ellipse cx="12" cy="17.5" rx="3" ry="4.5"></ellipse>
+            <ellipse cx="6.5" cy="12" rx="4.5" ry="3"></ellipse>
+            <ellipse cx="17.5" cy="12" rx="4.5" ry="3"></ellipse>
+            <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <span>
+          Batik Tin Gundih
+          <span class="brand-sub">Kampung Batik Surabaya</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" data-site-nav aria-label="Navigasi utama">
+        <a class="nav-link" href="../../index.html">Beranda</a>
+        <a class="nav-link" href="./katalog.html" aria-current="page">Koleksi Batik</a>
+        <a class="nav-link" href="./detail.html">Lihat Kain 3D</a>
+        <a class="nav-link" href="./tentang-mitra.html">Tentang Kami</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">Koleksi Kami</span>
+        <h1>Koleksi Kain Batik Tin Gundih</h1>
+        <p>Temukan motif batik yang sesuai selera Anda. Saring berdasarkan teknik pembuatan atau cari langsung nama motif dan bahan kainnya.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 2rem;">
+      <div class="container">
+        <div class="preview-banner" data-preview-banner hidden>
+          <span>Koleksi contoh sedang ditampilkan. Katalog motif terbaru Kampung Batik Tin Gundih akan segera diperbarui.</span>
+        </div>
+
+        <div class="filter-bar">
+          <label class="sr-only" for="catalog-search">Cari motif batik</label>
+          <input id="catalog-search" class="search-input" type="search" placeholder="Cari nama motif, kode, atau bahan..." data-catalog-search>
+
+          <div class="filter-pills" role="group" aria-label="Filter teknik batik">
+            <button type="button" class="filter-pill is-active" data-filter-teknik="Semua" aria-pressed="true">Semua</button>
+            <button type="button" class="filter-pill" data-filter-teknik="Batik Tulis" aria-pressed="false">Batik Tulis</button>
+            <button type="button" class="filter-pill" data-filter-teknik="Batik Cap" aria-pressed="false">Batik Cap</button>
+            <button type="button" class="filter-pill" data-filter-teknik="Kombinasi" aria-pressed="false">Kombinasi</button>
+          </div>
+        </div>
+
+        <p class="catalog-count" role="status" aria-live="polite" aria-atomic="true" data-catalog-count></p>
+        <div class="product-grid" data-catalog-grid></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="../../index.html">
+            <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <ellipse cx="12" cy="6.5" rx="3" ry="4.5"></ellipse>
+            <ellipse cx="12" cy="17.5" rx="3" ry="4.5"></ellipse>
+            <ellipse cx="6.5" cy="12" rx="4.5" ry="3"></ellipse>
+            <ellipse cx="17.5" cy="12" rx="4.5" ry="3"></ellipse>
+            <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+            <span class="footer-brand-name">Batik Tin Gundih</span>
+          </a>
+          <p class="footer-desc">Sentra pengrajin batik khas Surabaya. Menghadirkan kain batik tulis, cap, dan kombinasi dengan corak khas Kelurahan Gundih.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Jelajahi</div>
+          <ul class="footer-links">
+            <li><a href="../../index.html">Beranda</a></li>
+            <li><a href="./katalog.html">Koleksi Batik</a></li>
+            <li><a href="./detail.html">Lihat Kain 3D</a></li>
+            <li><a href="./tentang-mitra.html">Tentang Kami</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Kunjungi Kami</div>
+          <ul class="footer-links">
+            <li class="footer-contact-item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Kelurahan Gundih, Kecamatan Bubutan, Surabaya</span>
+            </li>
+            <li class="footer-contact-item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <a class="footer-cta-link" href="./tentang-mitra.html#kontak">Hubungi Pengrajin</a>
+            </li>
+            <li class="text-muted-note">Melayani pembelian satuan, seragam, dan kunjungan galeri.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Kampung Batik Tin Gundih</span>
+        <span>Surabaya, Jawa Timur</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/ui/nav.js?v=6" defer></script>
+  <script src="../js/ui/site-config.js?v=6" defer></script>
+  <script src="../js/ui/data-service.js?v=6" defer></script>
+  <script src="../js/ui/catalog-ui.js?v=6" defer></script>
+  <script src="../js/ui/contact-ui.js?v=6" defer></script>
+</body>
+</html>
