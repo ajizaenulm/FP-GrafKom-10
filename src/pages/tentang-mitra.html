@@ -7,9 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles/base.css?v=5">
-  <link rel="stylesheet" href="../styles/components.css?v=5">
-  <link rel="stylesheet" href="../styles/pages.css?v=5">
+  <link rel="stylesheet" href="../styles/base.css?v=6">
+  <link rel="stylesheet" href="../styles/components.css?v=6">
+  <link rel="stylesheet" href="../styles/pages.css?v=6">
+  <link rel="stylesheet" href="../styles/extras.css?v=6">
 </head>
 <body data-root="../../">
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -87,27 +88,80 @@
             </div>
             <div class="spec-item">
               <dt>Layanan Pemesanan</dt>
-              <dd>Tersedia untuk pembelian satuan, seragam, maupun kunjungan langsung <span class="text-muted-note">(nomor WhatsApp resmi segera dilengkapi)</span></dd>
+              <dd>Tersedia untuk pembelian satuan, seragam, maupun kunjungan langsung</dd>
+            </div>
+            <div class="spec-item">
+              <dt>WhatsApp Resmi</dt>
+              <dd><a href="https://wa.me/6285895971980" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; text-underline-offset: 3px;">+62 858-9597-1980</a></dd>
+            </div>
+            <div class="spec-item">
+              <dt>Instagram Resmi</dt>
+              <dd><a href="https://www.instagram.com/batiktin.surabaya/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; text-underline-offset: 3px;">@batiktin.surabaya</a></dd>
             </div>
           </dl>
-          <div style="margin-top: 1.25rem;">
-            <a class="btn btn-primary" href="./katalog.html">Lihat Koleksi Batik</a>
+          <div class="contact-actions">
+            <a class="btn btn-wa" href="https://wa.me/6285895971980?text=Halo%20Kampung%20Batik%20Tin%20Gundih%2C%20saya%20ingin%20bertanya%20mengenai%20koleksi%20batik." target="_blank" rel="noopener noreferrer">Chat via WhatsApp</a>
+            <a class="btn btn-secondary" href="./katalog.html">Lihat Koleksi Batik</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 0;">
+    <section class="section" style="padding-top: 0;" id="lokasi">
       <div class="container">
         <div class="surface-card">
-          <span class="eyebrow">Galeri Sentra</span>
-          <h2 style="font-size: 1.4rem; margin: 0.35rem 0 1rem;">Suasana &amp; Lokasi Kampung Batik Tin Gundih</h2>
-          <div class="media-placeholder">
-            <strong>Galeri Foto &amp; Peta Lokasi Segera Hadir</strong>
-            <p style="max-width: 52ch; font-size: 0.9rem;">
-              Dokumentasi kegiatan membatik, suasana galeri, serta penunjuk peta menuju Kampung Batik Tin Gundih akan ditampilkan di bagian ini.
-            </p>
+          <span class="eyebrow">Peta Lokasi</span>
+          <h2 style="font-size: 1.4rem; margin: 0.35rem 0 1rem;">Temukan Kampung Batik Tin Gundih</h2>
+          <div class="map-frame">
+            <iframe
+              src="https://www.google.com/maps?q=-7.245239,112.7273144&amp;z=17&amp;output=embed"
+              title="Peta lokasi Batik Tin Gundih, Surabaya"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
           </div>
+          <div class="map-meta">
+            <span>Kelurahan Gundih, Kecamatan Bubutan, Surabaya</span>
+            <a class="btn btn-primary btn-sm" href="https://maps.app.goo.gl/Hc5C7cPNh4ZC95ky9" target="_blank" rel="noopener noreferrer">Buka di Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;" id="pesan-online">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Cara Memesan</span>
+            <h2>Pesan Batik Tin Gundih</h2>
+            <p class="section-lead">Pilih cara yang paling nyaman: bertanya langsung lewat WhatsApp, memesan online melalui Peken Surabaya, atau mengikuti kabar terbaru di Instagram.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z"></path></svg>
+            </span>
+            <h3>WhatsApp Resmi</h3>
+            <p>Tanyakan ketersediaan motif, ukuran, dan harga langsung kepada pengrajin di +62 858-9597-1980.</p>
+            <a class="btn btn-wa" href="https://wa.me/6285895971980" target="_blank" rel="noopener noreferrer">Chat Sekarang</a>
+          </article>
+          <article class="contact-card">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 11.5a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"></path></svg>
+            </span>
+            <h3>Pesan Online di Peken Surabaya</h3>
+            <p>Lihat dan pesan produk Batik Tin Gundih melalui toko resmi di platform Peken Surabaya.</p>
+            <a class="btn btn-primary" href="https://peken.surabaya.go.id/store/batik-tin-gundih" target="_blank" rel="noopener noreferrer">Buka Toko Online</a>
+          </article>
+          <article class="contact-card">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+            </span>
+            <h3>Instagram Resmi</h3>
+            <p>Ikuti @batiktin.surabaya untuk melihat motif terbaru, proses membatik, dan kegiatan sentra.</p>
+            <a class="btn btn-secondary" href="https://www.instagram.com/batiktin.surabaya/" target="_blank" rel="noopener noreferrer">Kunjungi Instagram</a>
+          </article>
         </div>
       </div>
     </section>
@@ -167,6 +221,8 @@
     </div>
   </footer>
 
-  <script src="../js/ui/nav.js?v=5" defer></script>
+  <script src="../js/ui/nav.js?v=6" defer></script>
+  <script src="../js/ui/site-config.js?v=6" defer></script>
+  <script src="../js/ui/contact-ui.js?v=6" defer></script>
 </body>
 </html>

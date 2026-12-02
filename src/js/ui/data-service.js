@@ -3,10 +3,18 @@
    menampilkan koleksi contoh dengan tiga motif vektor bersih tanpa label bertumpuk. */
 
 (function initDataService() {
+  const SITE = window.BatikSiteConfig || { contact: {}, extraProducts: [] };
+
   const MITRA_CONFIG = {
     nama: "Kampung Batik Tin Gundih",
-    whatsappNumber: ""
+    whatsappNumber: SITE.contact.whatsappNumber || ""
   };
+
+  // Gabungkan motif tambahan (site-config.js) tanpa menggandakan id yang sudah ada
+  function withExtraProducts(list) {
+    const ids = new Set(list.map((p) => p.id));
+    return list.concat((SITE.extraProducts || []).filter((p) => !ids.has(p.id)));
+  }
 
   function makeKawungSvg(bg, line, accent) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
@@ -140,13 +148,13 @@
       if (response.ok) {
         const parsed = await response.json();
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return { products: parsed, isPreview: false };
+          return { products: withExtraProducts(parsed), isPreview: false };
         }
       }
     } catch (_) {
       // Gunakan koleksi contoh jika data resmi belum diisi
     }
-    return { products: PREVIEW_PRODUCTS, isPreview: true };
+    return { products: withExtraProducts(PREVIEW_PRODUCTS), isPreview: true };
   }
 
   function formatPrice(harga) {
@@ -159,14 +167,19 @@
   }
 
   function formatDimensi(dimensi) {
-    if (!dimensi || (!dimensi.panjangCm && !dimensi.lebarCm)) return "-";
+    if (!dimensi || !dimensi.panjangCm || !dimensi.lebarCm) return "-";
     return `${dimensi.panjangCm} x ${dimensi.lebarCm} cm`;
   }
 
   function buildInquiryText(product, modelLabel) {
     const kode = product.kode ? ` (${product.kode})` : "";
-    const modelNote = modelLabel ? `, bentuk ${modelLabel}` : "";
-    return `Halo ${MITRA_CONFIG.nama}, saya tertarik dengan batik ${product.nama}${kode} berbahan ${product.bahan} (${formatDimensi(product.dimensi)}${modelNote}). Apakah motif ini tersedia?`;
+    const bahan = product.bahan ? ` berbahan ${product.bahan}` : "";
+    const dimensi = formatDimensi(product.dimensi);
+    const details = [dimensi !== "-" ? dimensi : "", modelLabel ? `bentuk ${modelLabel}` : ""]
+      .filter(Boolean)
+      .join(", ");
+    const detailNote = details ? ` (${details})` : "";
+    return `Halo ${MITRA_CONFIG.nama}, saya tertarik dengan batik ${product.nama}${kode}${bahan}${detailNote}. Apakah motif ini tersedia?`;
   }
 
   function buildWhatsappUrl(message) {

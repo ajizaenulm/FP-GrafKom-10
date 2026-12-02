@@ -23,6 +23,14 @@
     return `${DS.getRootPrefix()}src/pages/detail.html?id=${encodeURIComponent(id)}`;
   }
 
+  function specText(product) {
+    const dimensi = DS.formatDimensi(product.dimensi);
+    const parts = [];
+    if (product.bahan) parts.push(product.bahan);
+    if (dimensi !== "-") parts.push(`ukuran ${dimensi}`);
+    return parts.length ? parts.join(", ") : "Detail bahan dan ukuran menunggu data mitra";
+  }
+
   function renderCard(product) {
     const thumb =
       (product.fotoAsli && product.fotoAsli[0]) || product.teksturDepan || "";
@@ -41,7 +49,7 @@
         <div class="product-body">
           <span class="product-code">${product.kode || "-"}</span>
           <h3 class="product-title">${product.nama}</h3>
-          <p class="product-specs">${product.bahan || "-"}, ukuran ${DS.formatDimensi(product.dimensi)}</p>
+          <p class="product-specs">${specText(product)}</p>
           <div class="product-footer">
             <span class="product-price">${DS.formatPrice(product.harga)}</span>
             <a class="btn btn-secondary btn-sm" href="${detailUrl(product.id)}">Lihat Detail</a>
