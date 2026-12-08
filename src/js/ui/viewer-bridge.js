@@ -41,6 +41,50 @@
       this.initResizeObserver();
       this.initKeyboardControls();
       this.initPointerDrag();
+      this.initThreeBridgeEvents();
+    }
+
+    initThreeBridgeEvents() {
+      window.addEventListener("batik:viewer-ready", () => {
+        this.stopPreviewSpin();
+        this.render();
+        const rect = this.el.stage?.getBoundingClientRect();
+        if (rect && rect.width > 0 && rect.height > 0) {
+          this.emit("resize", {
+            width: Math.round(rect.width),
+            height: Math.round(rect.height)
+          });
+        }
+        this.emit("setScale", this.scale);
+        this.emit("setAutoRotate", this.autoRotate);
+        this.emit("setActive", this.webglSupported && this.viewMode === "3d");
+        if (this.currentProduct && this.webglSupported) {
+          this.emit("loadProduct", {
+            product: this.currentProduct,
+            modelUrl: window.BatikDataService.resolveAssetPath(this.currentModelPath),
+            textureUrl: window.BatikDataService.resolveAssetPath(this.currentProduct.teksturDepan)
+          });
+        }
+      });
+
+      window.addEventListener("batik:viewer-status", (event) => {
+        const message = event.detail?.message;
+        if (message) this.setStatusNote(message);
+      });
+
+      window.addEventListener("batik:viewer-fallback", (event) => {
+        const reason = event.detail?.reason || "error";
+        const message =
+          event.detail?.message || "Tampilan 3D tidak tersedia. Menampilkan foto produk asli.";
+        if (reason === "no-webgl" || reason === "init-error" || reason === "context-lost") {
+          this.webglSupported = false;
+        }
+        this.viewMode = "photo";
+        this.stopPreviewSpin();
+        this.emit("setActive", false);
+        this.render();
+        this.setStatusNote(message);
+      });
     }
 
     initResizeObserver() {
@@ -188,8 +232,12 @@
       }
       if (this.viewMode === "photo") {
         this.stopPreviewSpin();
-      } else if (this.autoRotate) {
-        this.startPreviewSpin();
+        this.emit("setActive", false);
+      } else {
+        this.emit("setActive", true);
+        if (this.autoRotate) {
+          this.startPreviewSpin();
+        }
       }
       this.render();
       this.setStatusNote(
