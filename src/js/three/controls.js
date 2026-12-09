@@ -1,5 +1,3 @@
-/* Kontrol kamera OrbitControls beserta perintah rotasi, zoom, putar otomatis, dan reset. */
-
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { DEFAULT_CAMERA_POSITION, DEFAULT_CAMERA_TARGET } from "./scene.js";

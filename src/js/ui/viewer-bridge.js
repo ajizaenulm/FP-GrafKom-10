@@ -1,7 +1,3 @@
-/* Penghubung antarmuka frontend (src/js/ui/) dan modul Three.js (src/js/three/).
-   Menangani deteksi WebGL otomatis, pratinjau kain interaktif (drag, tombol putar, zoom, skala),
-   prefers-reduced-motion, ResizeObserver, serta alih otomatis ke foto asli. */
-
 (function initViewerBridge() {
   function detectWebGL() {
     try {
@@ -45,7 +41,7 @@
     }
 
     initThreeBridgeEvents() {
-      window.addEventListener("batik:viewer-ready", () => {
+      const syncViewerReady = () => {
         this.stopPreviewSpin();
         this.render();
         const rect = this.el.stage?.getBoundingClientRect();
@@ -62,10 +58,18 @@
           this.emit("loadProduct", {
             product: this.currentProduct,
             modelUrl: window.BatikDataService.resolveAssetPath(this.currentModelPath),
-            textureUrl: window.BatikDataService.resolveAssetPath(this.currentProduct.teksturDepan)
+            textureUrl: window.BatikDataService.resolveAssetPath(this.currentProduct.teksturDepan),
+            backTextureUrl: this.currentProduct.teksturBelakang
+              ? window.BatikDataService.resolveAssetPath(this.currentProduct.teksturBelakang)
+              : ""
           });
         }
-      });
+      };
+
+      window.addEventListener("batik:viewer-ready", syncViewerReady);
+      if (window.Batik3DViewer) {
+        syncViewerReady();
+      }
 
       window.addEventListener("batik:viewer-status", (event) => {
         const message = event.detail?.message;
@@ -218,7 +222,10 @@
         this.emit("loadProduct", {
           product,
           modelUrl: window.BatikDataService.resolveAssetPath(this.currentModelPath),
-          textureUrl: window.BatikDataService.resolveAssetPath(product.teksturDepan)
+          textureUrl: window.BatikDataService.resolveAssetPath(product.teksturDepan),
+          backTextureUrl: product.teksturBelakang
+            ? window.BatikDataService.resolveAssetPath(product.teksturBelakang)
+            : ""
         });
       }
       this.render();

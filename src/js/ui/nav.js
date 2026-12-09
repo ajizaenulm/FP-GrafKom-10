@@ -1,4 +1,3 @@
-/* Mobile navigation toggle */
 (function initNavigation() {
   const toggle = document.querySelector("[data-nav-toggle]");
   const nav = document.querySelector("[data-site-nav]");

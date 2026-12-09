@@ -1,5 +1,3 @@
-/* Orkestrator modul Three.js: menghubungkan scene, lighting, modelLoader, controls, dan fallback ke UI. */
-
 import {
   isWebGLAvailable,
   attachContextListeners,
@@ -30,7 +28,7 @@ function initBatik3DViewer() {
     return;
   }
 
-  const lighting = setupLighting(sceneCtx.scene);
+  const lighting = setupLighting(sceneCtx.scene, sceneCtx.renderer);
   const cameraControls = createControls(sceneCtx.camera, canvas);
   const loader = createModelLoader(sceneCtx.renderer);
 
@@ -81,6 +79,25 @@ function initBatik3DViewer() {
   });
 
   // [fn] handleVisibility: jeda render saat tab browser tidak aktif
+  // [fn] syncStageSize: sinkronkan ukuran kanvas dengan .viewer-stage (termasuk saat resize mobile)
+  function syncStageSize() {
+    if (isDisposed) return;
+    const stage = canvas.parentElement;
+    const rect = stage?.getBoundingClientRect();
+    const width = Math.round(rect?.width || stage?.clientWidth || 0);
+    const height = Math.round(rect?.height || stage?.clientHeight || 0);
+    if (width > 0 && height > 0) {
+      sceneCtx.resize(width, height);
+    }
+  }
+
+  let stageObserver = null;
+  if (canvas.parentElement && typeof ResizeObserver !== "undefined") {
+    stageObserver = new ResizeObserver(() => syncStageSize());
+    stageObserver.observe(canvas.parentElement);
+  }
+  window.addEventListener("resize", syncStageSize);
+
   const handleVisibility = () => {
     if (document.hidden) {
       stopLoop();
@@ -90,15 +107,26 @@ function initBatik3DViewer() {
   };
   document.addEventListener("visibilitychange", handleVisibility);
 
+  // [fn] syncShadowFloor: posisikan bidang contact shadow tepat di bawah model aktif
+  function syncShadowFloor() {
+    if (!activeModelEntry) return;
+    lighting.setShadowFloorY(-activeModelEntry.normalizedHalfHeight * currentScale);
+  }
+
   // [fn] loadProduct: muat model .glb dan tekstur motif terpilih
-  async function loadProduct({ product, modelUrl, textureUrl } = {}) {
+  async function loadProduct({ product, modelUrl, textureUrl, backTextureUrl } = {}) {
     if (isDisposed || !modelUrl) return;
     const token = ++loadToken;
     const motifName = product?.nama || "kain batik";
     notifyStatus(`Memuat model 3D untuk ${motifName}...`);
 
     try {
-      const entry = await loader.loadProductAsset({ modelUrl, textureUrl });
+      const entry = await loader.loadProductAsset({
+        modelUrl,
+        textureUrl,
+        backTextureUrl,
+        product
+      });
       if (isDisposed || token !== loadToken) return;
 
       if (activeModelEntry && activeModelEntry !== entry) {
@@ -107,6 +135,7 @@ function initBatik3DViewer() {
 
       activeModelEntry = entry;
       activeModelEntry.pivot.scale.setScalar(currentScale);
+      syncShadowFloor();
 
       if (!activeModelEntry.pivot.parent) {
         sceneCtx.scene.add(activeModelEntry.pivot);
@@ -142,6 +171,7 @@ function initBatik3DViewer() {
     currentScale = clamped;
     if (activeModelEntry) {
       activeModelEntry.pivot.scale.setScalar(clamped);
+      syncShadowFloor();
     }
   }
 
@@ -165,6 +195,7 @@ function initBatik3DViewer() {
     currentScale = 1.0;
     if (activeModelEntry) {
       activeModelEntry.pivot.scale.setScalar(1.0);
+      syncShadowFloor();
     }
     cameraControls.resetView();
   }
@@ -185,6 +216,11 @@ function initBatik3DViewer() {
     isDisposed = true;
     stopLoop();
     document.removeEventListener("visibilitychange", handleVisibility);
+    window.removeEventListener("resize", syncStageSize);
+    if (stageObserver) {
+      stageObserver.disconnect();
+      stageObserver = null;
+    }
     detachContext();
     if (activeModelEntry) {
       sceneCtx.scene.remove(activeModelEntry.pivot);

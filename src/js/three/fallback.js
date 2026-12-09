@@ -1,5 +1,3 @@
-/* Deteksi dukungan WebGL, penanganan context lost, dan komunikasi fallback ke antarmuka. */
-
 // [fn] isWebGLAvailable: cek dukungan WebGL browser
 export function isWebGLAvailable() {
   try {

@@ -1,5 +1,3 @@
-/* Rendering katalog produk pada Beranda (pratinjau) dan halaman Katalog (pencarian + filter). */
-
 (async function initCatalogUI() {
   const grid = document.querySelector("[data-catalog-grid]");
   if (!grid) return;

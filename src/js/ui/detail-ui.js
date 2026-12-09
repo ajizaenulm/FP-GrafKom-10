@@ -1,5 +1,3 @@
-/* Antarmuka halaman Detail Produk & Konfigurator 3D (ATM Bandicoot Imaging + We Wear). */
-
 (async function initDetailUI() {
   const rootEl = document.querySelector("[data-detail-root]");
   if (!rootEl) return;

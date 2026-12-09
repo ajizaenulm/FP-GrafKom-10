@@ -1,6 +1,3 @@
-/* Antarmuka kontak: tombol WhatsApp mengambang dan tautan kontak pada footer di semua halaman.
-   Data bersumber dari site-config.js (window.BatikSiteConfig). */
-
 (function initContactUI() {
   const cfg = window.BatikSiteConfig;
   if (!cfg || !cfg.contact) return;

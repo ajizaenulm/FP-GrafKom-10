@@ -1,7 +1,3 @@
-/* Konfigurasi situs Batik Tin Gundih: kontak resmi, tautan, dan motif tambahan.
-   File ini dimuat SEBELUM data-service.js. Cukup ubah data di sini untuk memperbarui
-   nomor WhatsApp, tautan, atau data motif tambahan tanpa menyentuh kode lain. */
-
 (function initSiteConfig() {
   const CONTACT = {
     // Format internasional tanpa tanda "+" dan tanpa angka 0 di depan (dipakai oleh wa.me)

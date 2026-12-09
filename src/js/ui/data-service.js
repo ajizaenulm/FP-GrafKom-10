@@ -1,7 +1,3 @@
-/* Layanan data katalog batik Kampung Batik Tin Gundih.
-   Memuat data resmi dari data/products.json; jika masih kosong ([]),
-   menampilkan koleksi contoh dengan tiga motif vektor bersih tanpa label bertumpuk. */
-
 (function initDataService() {
   const SITE = window.BatikSiteConfig || { contact: {}, extraProducts: [] };
 
