@@ -2,7 +2,8 @@ import {
   isWebGLAvailable,
   attachContextListeners,
   notifyStatus,
-  notifyFallback
+  notifyFallback,
+  notifyRestored
 } from "./fallback.js";
 import { createSceneContext } from "./scene.js";
 import { setupLighting } from "./lighting.js";
@@ -73,31 +74,11 @@ function initBatik3DViewer() {
     },
     onRestored: () => {
       isContextLost = false;
-      startLoop();
-      notifyStatus("Tampilan 3D dipulihkan.");
+      notifyRestored("Tampilan 3D dipulihkan.");
     }
   });
 
   // [fn] handleVisibility: jeda render saat tab browser tidak aktif
-  // [fn] syncStageSize: sinkronkan ukuran kanvas dengan .viewer-stage (termasuk saat resize mobile)
-  function syncStageSize() {
-    if (isDisposed) return;
-    const stage = canvas.parentElement;
-    const rect = stage?.getBoundingClientRect();
-    const width = Math.round(rect?.width || stage?.clientWidth || 0);
-    const height = Math.round(rect?.height || stage?.clientHeight || 0);
-    if (width > 0 && height > 0) {
-      sceneCtx.resize(width, height);
-    }
-  }
-
-  let stageObserver = null;
-  if (canvas.parentElement && typeof ResizeObserver !== "undefined") {
-    stageObserver = new ResizeObserver(() => syncStageSize());
-    stageObserver.observe(canvas.parentElement);
-  }
-  window.addEventListener("resize", syncStageSize);
-
   const handleVisibility = () => {
     if (document.hidden) {
       stopLoop();
@@ -210,17 +191,30 @@ function initBatik3DViewer() {
     }
   }
 
+  // [fn] handlePageHide: bebaskan resource hanya saat halaman benar-benar dibuang (bukan BFCache)
+  const handlePageHide = (event) => {
+    if (event.persisted) {
+      stopLoop();
+      return;
+    }
+    dispose();
+  };
+
+  // [fn] handlePageShow: lanjutkan render saat halaman dipulihkan dari BFCache (tombol Back)
+  const handlePageShow = (event) => {
+    if (event.persisted && !isDisposed) {
+      startLoop();
+    }
+  };
+
   // [fn] dispose: bersihkan seluruh resource WebGL saat halaman ditutup
   function dispose() {
     if (isDisposed) return;
     isDisposed = true;
     stopLoop();
     document.removeEventListener("visibilitychange", handleVisibility);
-    window.removeEventListener("resize", syncStageSize);
-    if (stageObserver) {
-      stageObserver.disconnect();
-      stageObserver = null;
-    }
+    window.removeEventListener("pagehide", handlePageHide);
+    window.removeEventListener("pageshow", handlePageShow);
     detachContext();
     if (activeModelEntry) {
       sceneCtx.scene.remove(activeModelEntry.pivot);
@@ -232,8 +226,8 @@ function initBatik3DViewer() {
     sceneCtx.dispose();
   }
 
-  window.addEventListener("pagehide", dispose, { once: true });
-  window.addEventListener("beforeunload", dispose, { once: true });
+  window.addEventListener("pagehide", handlePageHide);
+  window.addEventListener("pageshow", handlePageShow);
 
   window.Batik3DViewer = {
     loadProduct,

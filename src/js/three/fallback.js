@@ -50,3 +50,12 @@ export function notifyFallback(reason, message) {
     })
   );
 }
+
+// [fn] notifyRestored: beri tahu UI bahwa konteks WebGL telah pulih
+export function notifyRestored(message) {
+  window.dispatchEvent(
+    new CustomEvent("batik:viewer-restored", {
+      detail: { message }
+    })
+  );
+}
