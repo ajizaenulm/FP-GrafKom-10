@@ -1,6 +1,16 @@
 (function initNavigation() {
   const toggle = document.querySelector("[data-nav-toggle]");
   const nav = document.querySelector("[data-site-nav]");
+
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const syncHeaderState = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 4);
+    };
+    syncHeaderState();
+    window.addEventListener("scroll", syncHeaderState, { passive: true });
+  }
+
   if (!toggle || !nav) return;
 
   function setOpen(isOpen) {

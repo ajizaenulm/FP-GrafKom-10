@@ -98,6 +98,40 @@
   align-self: flex-start;
 }
 
+/* Satu kartu kontak diberi bobot warna agar bagian ini tidak rata */
+.contact-card--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.contact-card--primary h3,
+.contact-card--primary h3 a {
+  color: #fff;
+}
+
+.contact-card--primary p {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.contact-card--primary .contact-card-icon {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.contact-card--primary .btn-wa {
+  background: #fff;
+  color: var(--accent);
+  border-color: #fff;
+}
+
+.contact-card--primary .btn-wa:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+  color: var(--accent-active);
+}
+
 .contact-actions {
   display: flex;
   flex-wrap: wrap;

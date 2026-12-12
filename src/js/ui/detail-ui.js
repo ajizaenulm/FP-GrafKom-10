@@ -3,10 +3,7 @@
   if (!rootEl) return;
 
   const DS = window.BatikDataService;
-  const { products, isPreview } = await DS.loadCatalog();
-
-  const banner = document.querySelector("[data-preview-banner]");
-  if (banner) banner.hidden = !isPreview;
+  const { products } = await DS.loadCatalog();
 
   const params = new URLSearchParams(window.location.search);
   const requestedId = params.get("id");
@@ -64,7 +61,7 @@
     ui.swatchList.innerHTML = products
       .map((item) => {
         const isActive = item.id === activeProduct.id;
-        const thumb = item.teksturDepan || (item.fotoAsli && item.fotoAsli[0]) || "";
+        const thumb = item.swatch || item.teksturDepan || (item.fotoAsli && item.fotoAsli[0]) || "";
         return `
           <button type="button" class="swatch-btn ${isActive ? "is-active" : ""}" data-swatch-id="${item.id}" aria-pressed="${isActive}">
             <span class="swatch-preview">

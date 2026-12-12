@@ -1,1 +1,90 @@
-[]
+[
+  {
+    "id": "motif-baru-01",
+    "kode": "BTG 004",
+    "nama": "Motif Baru 01",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Nama dan cerita motif ini masih menunggu data resmi dari pemilik Kampung Batik Tin Gundih dan akan segera diperbarui. Hubungi pengrajin untuk informasi lengkap.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/motif-baru-01-depan.jpg",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/photos/motif-baru-01-1.jpg"
+    ],
+    "thumbnail": "assets/thumbnails/motif-baru-01-card.webp?v=2",
+    "swatch": "assets/thumbnails/motif-baru-01-swatch.webp"
+  },
+  {
+    "id": "motif-baru-02",
+    "kode": "BTG 005",
+    "nama": "Motif Baru 02",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Nama dan cerita motif ini masih menunggu data resmi dari pemilik Kampung Batik Tin Gundih dan akan segera diperbarui. Hubungi pengrajin untuk informasi lengkap.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/motif-baru-02-depan.jpg",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/photos/motif-baru-02-1.jpg"
+    ],
+    "thumbnail": "assets/thumbnails/motif-baru-02-card.webp?v=2",
+    "swatch": "assets/thumbnails/motif-baru-02-swatch.webp"
+  },
+  {
+    "id": "motif-baru-03",
+    "kode": "BTG 006",
+    "nama": "Motif Baru 03",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Nama dan cerita motif ini masih menunggu data resmi dari pemilik Kampung Batik Tin Gundih dan akan segera diperbarui. Hubungi pengrajin untuk informasi lengkap.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/motif-baru-03-depan.jpg",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/photos/motif-baru-03-1.jpg"
+    ],
+    "thumbnail": "assets/thumbnails/motif-baru-03-card.webp?v=2",
+    "swatch": "assets/thumbnails/motif-baru-03-swatch.webp"
+  },
+  {
+    "id": "motif-baru-04",
+    "kode": "BTG 007",
+    "nama": "Motif Baru 04",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Nama dan cerita motif ini masih menunggu data resmi dari pemilik Kampung Batik Tin Gundih dan akan segera diperbarui. Hubungi pengrajin untuk informasi lengkap.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/motif-baru-04-depan.jpg",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/photos/motif-baru-04-1.jpg"
+    ],
+    "thumbnail": "assets/thumbnails/motif-baru-04-card.webp?v=2",
+    "swatch": "assets/thumbnails/motif-baru-04-swatch.webp"
+  }
+]

@@ -3,6 +3,52 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const TARGET_MODEL_SIZE = 1.95;
 
+// [fn] resolveMotifTiles: berapa kali motif sebaiknya tampil melintang pada tiap bentuk
+// Nilainya berupa jumlah ubin, bukan repeat mentah, karena tiap model punya rentang UV berbeda.
+const MOTIF_TILE_PRESETS = [
+  [/kain\.glb/i, 1],
+  [/shirt|tshirt|blouse|pants/i, 2.6],
+  [/dress/i, 3.2],
+  [/totebag/i, 1.4]
+];
+
+function resolveMotifTiles(modelUrl) {
+  for (const [pattern, tiles] of MOTIF_TILE_PRESETS) {
+    if (pattern.test(modelUrl || "")) return tiles;
+  }
+  return 2;
+}
+
+// [fn] measureUvSpan: ukur rentang UV terbesar; dipakai agar kepadatan motif seragam antar model
+function measureUvSpan(meshes) {
+  let span = 0;
+  for (const mesh of meshes) {
+    const uv = mesh.geometry?.attributes?.uv;
+    if (!uv) continue;
+    let minU = Infinity;
+    let maxU = -Infinity;
+    let minV = Infinity;
+    let maxV = -Infinity;
+    for (let i = 0; i < uv.count; i++) {
+      const u = uv.getX(i);
+      const v = uv.getY(i);
+      if (u < minU) minU = u;
+      if (u > maxU) maxU = u;
+      if (v < minV) minV = v;
+      if (v > maxV) maxV = v;
+    }
+    span = Math.max(span, maxU - minU, maxV - minV);
+  }
+  return span > 0.0001 ? span : 1;
+}
+
+// [fn] resolveTextureRepeat: repeat = ubin yang diinginkan / rentang UV model
+function resolveTextureRepeat(modelUrl, uvSpan) {
+  const tiles = resolveMotifTiles(modelUrl);
+  const repeat = tiles / (uvSpan || 1);
+  return Math.max(0.05, Math.min(repeat, 8));
+}
+
 // [fn] isClothModelUrl: cek apakah URL menunjuk ke kain.glb
 function isClothModelUrl(modelUrl) {
   return /(?:^|\/)kain\.glb(?:[?#]|$)/i.test(modelUrl || "");
@@ -325,6 +371,7 @@ export function createModelLoader(renderer) {
       isCloth,
       normalizedHalfHeight,
       targetMeshes,
+      uvSpan: measureUvSpan(targetMeshes),
       clothMaterial
     };
   }
@@ -352,13 +399,34 @@ export function createModelLoader(renderer) {
   }
 
   // [fn] applyTexture: tempelkan tekstur motif, preset bahan, dan sisi belakang ke material model
-  function applyTexture(entry, texture, backTexture, product) {
+  function applyTexture(entry, texture, backTexture, product, modelUrl) {
     if (!entry) return;
     const preset = resolveFabricPreset(product);
+    const repeat = resolveTextureRepeat(modelUrl, entry.uvSpan);
+
+    // Tekstur cache dipakai bersama; clone bila perlu diulang agar model lain tidak ikut berubah
+    if (entry.tiledMaps) {
+      entry.tiledMaps.forEach((map) => map.dispose());
+    }
+    entry.tiledMaps = [];
+
+    function tiled(source) {
+      if (!source || repeat === 1) return source || null;
+      const map = source.clone();
+      map.wrapS = THREE.RepeatWrapping;
+      map.wrapT = THREE.RepeatWrapping;
+      map.repeat.set(repeat, repeat);
+      map.needsUpdate = true;
+      entry.tiledMaps.push(map);
+      return map;
+    }
+
+    const frontMap = tiled(texture);
+    const backMap = tiled(backTexture);
 
     if (entry.isCloth && entry.clothMaterial) {
       const mat = entry.clothMaterial;
-      mat.map = texture || null;
+      mat.map = frontMap;
       mat.roughness = preset.roughness;
       mat.sheen = preset.sheen;
       mat.sheenRoughness = preset.sheenRoughness;
@@ -368,8 +436,8 @@ export function createModelLoader(renderer) {
       if (uniforms) {
         uniforms.uBackAttenuation.value = preset.backAttenuation;
         uniforms.uBackSaturation.value = preset.backSaturation;
-        uniforms.uBackMap.value = backTexture || null;
-        uniforms.uHasBackMap.value = backTexture ? 1.0 : 0.0;
+        uniforms.uBackMap.value = backMap;
+        uniforms.uHasBackMap.value = backMap ? 1.0 : 0.0;
       }
 
       mat.needsUpdate = true;
@@ -378,7 +446,7 @@ export function createModelLoader(renderer) {
 
     for (const mesh of entry.targetMeshes) {
       if (mesh.material) {
-        mesh.material.map = texture || null;
+        mesh.material.map = frontMap;
         mesh.material.roughness = preset.roughness;
         mesh.material.sheen = preset.sheen * 0.8;
         mesh.material.needsUpdate = true;
@@ -393,7 +461,7 @@ export function createModelLoader(renderer) {
       loadTexture(textureUrl).catch(() => null),
       backTextureUrl ? loadTexture(backTextureUrl).catch(() => null) : Promise.resolve(null)
     ]);
-    applyTexture(entry, texture, backTexture, product);
+    applyTexture(entry, texture, backTexture, product, modelUrl);
     return entry;
   }
 
@@ -405,6 +473,9 @@ export function createModelLoader(renderer) {
           child.geometry.dispose();
         }
       });
+      if (entry.tiledMaps) {
+        entry.tiledMaps.forEach((map) => map.dispose());
+      }
     }
     modelCache.clear();
 

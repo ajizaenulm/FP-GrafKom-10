@@ -11,6 +11,22 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* Beranda: header menyatu dengan latar hero, lalu mengeras saat halaman digulir */
+.page-home .site-header,
+.page-katalog .site-header {
+  background: linear-gradient(180deg, rgba(249, 246, 241, 0.97) 0%, rgba(249, 246, 241, 0.86) 58%, rgba(249, 246, 241, 0.5) 100%);
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+}
+
+.site-header.is-scrolled {
+  background: rgba(249, 246, 241, 0.94);
+  border-bottom-color: var(--border);
+  backdrop-filter: blur(10px);
+}
+
+
+
 .header-inner {
   height: 100%;
   display: flex;
@@ -243,21 +259,6 @@
   border-color: #ddd1c1;
 }
 
-.preview-banner {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  color: var(--text-muted);
-  border-radius: 0;
-  padding: 0 0 0.75rem;
-  font-size: 0.84rem;
-  margin-bottom: 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
 /* Surface and Product Cards */
 .surface-card {
   background: var(--bg-surface);
@@ -319,16 +320,6 @@
   transform: scale(1.03);
 }
 
-.product-thumb-meta {
-  position: absolute;
-  top: 0.8rem;
-  left: 0.8rem;
-  right: 0.8rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  pointer-events: none;
-}
 
 .product-body {
   padding: 1.25rem 1.35rem 1.35rem;
@@ -338,13 +329,6 @@
   flex: 1;
 }
 
-.product-code {
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
 
 .product-title {
   font-family: var(--font-serif);
@@ -358,15 +342,6 @@
   color: var(--text-secondary);
 }
 
-.product-footer {
-  margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
 
 .product-price {
   font-weight: 600;

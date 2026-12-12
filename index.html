@@ -4,16 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Batik Tin Gundih | Koleksi Batik Khas Surabaya</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#6e3f24">
   <meta name="description" content="Jelajahi koleksi kain batik khas Kampung Batik Tin Gundih Surabaya dalam tampilan interaktif 3D, lengkap dengan detail motif, cerita kain, dan kontak langsung pengrajin.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Batik Tin Gundih">
+  <meta property="og:title" content="Batik Tin Gundih | Koleksi Batik Khas Surabaya">
+  <meta property="og:description" content="Jelajahi koleksi kain batik khas Kampung Batik Tin Gundih Surabaya dalam tampilan interaktif 3D.">
+  <meta property="og:image" content="./assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" type="font/woff2" href="./src/vendor/fonts/inter-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./src/vendor/fonts/playfair-display-500.woff2" crossorigin>
+  <link rel="stylesheet" href="./src/styles/fonts.css?v=1">
   <link rel="stylesheet" href="./src/styles/base.css?v=6">
-  <link rel="stylesheet" href="./src/styles/components.css?v=6">
-  <link rel="stylesheet" href="./src/styles/pages.css?v=6">
-  <link rel="stylesheet" href="./src/styles/extras.css?v=6">
+  <link rel="stylesheet" href="./src/styles/components.css?v=11">
+  <link rel="stylesheet" href="./src/styles/pages.css?v=32">
+  <link rel="stylesheet" href="./src/styles/extras.css?v=8">
 </head>
-<body data-root="./">
+<body class="page-home" data-root="./">
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -53,7 +61,7 @@
   <main id="main-content">
     <section class="hero">
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy">
           <span class="eyebrow">Kampung Batik Tin Gundih, Surabaya</span>
           <h1>Keindahan Batik Gundih, Kini Bisa Diamati dari Segala Sudut</h1>
           <p class="hero-desc">
@@ -65,47 +73,10 @@
             <a class="btn btn-secondary" href="./src/pages/detail.html">Lihat Kain 3D</a>
           </div>
         </div>
-
-        <div class="hero-preview-card">
-          <div class="hero-preview-stage">
-            <svg width="320" height="220" viewBox="0 0 320 220" fill="none" role="img" aria-label="Ilustrasi kain batik berlipat">
-              <defs>
-                <linearGradient id="clothShade" x1="0" y1="0" x2="1" y2="0.25">
-                  <stop offset="0%" stop-color="#5d331b"/>
-                  <stop offset="22%" stop-color="#855032"/>
-                  <stop offset="44%" stop-color="#4e2915"/>
-                  <stop offset="68%" stop-color="#7c482b"/>
-                  <stop offset="86%" stop-color="#58301a"/>
-                  <stop offset="100%" stop-color="#3f200f"/>
-                </linearGradient>
-                <pattern id="kawungTile" width="32" height="32" patternUnits="userSpaceOnUse">
-                  <circle cx="16" cy="8" r="5" stroke="#e9cda8" stroke-width="1" opacity="0.55"/>
-                  <circle cx="16" cy="24" r="5" stroke="#e9cda8" stroke-width="1" opacity="0.55"/>
-                  <circle cx="8" cy="16" r="5" stroke="#e9cda8" stroke-width="1" opacity="0.55"/>
-                  <circle cx="24" cy="16" r="5" stroke="#e9cda8" stroke-width="1" opacity="0.55"/>
-                  <circle cx="16" cy="16" r="2" fill="#e9cda8" opacity="0.7"/>
-                </pattern>
-                <clipPath id="clothClip">
-                  <path d="M52 30 C86 18, 122 40, 160 28 C198 16, 234 38, 268 26 L258 178 C224 190, 192 168, 158 180 C122 192, 86 170, 62 180 Z"/>
-                </clipPath>
-              </defs>
-              <ellipse cx="160" cy="198" rx="108" ry="11" fill="#d7cec0"/>
-              <path d="M52 30 C86 18, 122 40, 160 28 C198 16, 234 38, 268 26 L258 178 C224 190, 192 168, 158 180 C122 192, 86 170, 62 180 Z" fill="url(#clothShade)"/>
-              <rect x="44" y="16" width="232" height="180" fill="url(#kawungTile)" clip-path="url(#clothClip)"/>
-              <path d="M52 30 C86 18, 122 40, 160 28 C198 16, 234 38, 268 26 L258 178 C224 190, 192 168, 158 180 C122 192, 86 170, 62 180 Z" stroke="#3c1e0e" stroke-width="1.4" opacity="0.7"/>
-              <path d="M114 32 C110 82, 108 130, 105 178" stroke="rgba(255,245,232,0.22)" stroke-width="2.5"/>
-              <path d="M206 26 C203 78, 199 128, 196 177" stroke="rgba(255,245,232,0.18)" stroke-width="2.5"/>
-            </svg>
-          </div>
-          <div class="hero-preview-caption">
-            <span>Tampilan Kain 3D: Putar 360&deg; dan Perbesar Motif</span>
-            <a class="btn btn-secondary btn-sm" href="./src/pages/detail.html">Coba Lihat</a>
-          </div>
-        </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section--tint">
       <div class="container">
         <div class="section-header">
           <div>
@@ -146,15 +117,11 @@
           <a class="btn btn-secondary" href="./src/pages/katalog.html">Lihat Semua Koleksi</a>
         </div>
 
-        <div class="preview-banner" data-preview-banner hidden>
-          <span>Koleksi contoh sedang ditampilkan. Katalog motif terbaru Kampung Batik Tin Gundih akan segera diperbarui.</span>
-        </div>
-
         <div class="product-grid" data-catalog-grid data-limit="3"></div>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 0;" id="pesan">
+    <section class="section section--tint" style="padding-top: 0;" id="pesan">
       <div class="container">
         <div class="section-header">
           <div>
@@ -164,7 +131,7 @@
           </div>
         </div>
         <div class="contact-grid">
-          <article class="contact-card">
+          <article class="contact-card contact-card--primary">
             <span class="contact-card-icon" aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z"></path></svg>
             </span>
@@ -247,10 +214,10 @@
     </div>
   </footer>
 
-  <script src="./src/js/ui/nav.js?v=6" defer></script>
-  <script src="./src/js/ui/site-config.js?v=6" defer></script>
-  <script src="./src/js/ui/data-service.js?v=6" defer></script>
-  <script src="./src/js/ui/catalog-ui.js?v=6" defer></script>
+  <script src="./src/js/ui/nav.js?v=7" defer></script>
+  <script src="./src/js/ui/site-config.js?v=7" defer></script>
+  <script src="./src/js/ui/data-service.js?v=8" defer></script>
+  <script src="./src/js/ui/catalog-ui.js?v=14" defer></script>
   <script src="./src/js/ui/contact-ui.js?v=6" defer></script>
 </body>
 </html>

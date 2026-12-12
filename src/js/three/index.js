@@ -7,7 +7,7 @@ import {
 import { createSceneContext } from "./scene.js";
 import { setupLighting } from "./lighting.js";
 import { createControls } from "./controls.js";
-import { createModelLoader } from "./modelLoader.js";
+import { createModelLoader } from "./modelLoader.js?v=2";
 
 // [fn] initBatik3DViewer: inisialisasi utama viewer 3D dan registrasi window.Batik3DViewer
 function initBatik3DViewer() {

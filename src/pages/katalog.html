@@ -4,15 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Koleksi Batik | Batik Tin Gundih</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#6e3f24">
+  <meta name="description" content="Katalog motif batik Kampung Batik Tin Gundih Surabaya. Lihat foto asli, detail motif, dan pratinjau kain dalam tampilan 3D.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Batik Tin Gundih">
+  <meta property="og:title" content="Koleksi Batik | Batik Tin Gundih">
+  <meta property="og:description" content="Katalog motif batik Kampung Batik Tin Gundih Surabaya dengan foto asli dan pratinjau 3D.">
+  <meta property="og:image" content="../../assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" type="font/woff2" href="../vendor/fonts/inter-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../vendor/fonts/playfair-display-500.woff2" crossorigin>
+  <link rel="stylesheet" href="../styles/fonts.css?v=1">
   <link rel="stylesheet" href="../styles/base.css?v=6">
-  <link rel="stylesheet" href="../styles/components.css?v=6">
-  <link rel="stylesheet" href="../styles/pages.css?v=6">
-  <link rel="stylesheet" href="../styles/extras.css?v=6">
+  <link rel="stylesheet" href="../styles/components.css?v=11">
+  <link rel="stylesheet" href="../styles/pages.css?v=32">
+  <link rel="stylesheet" href="../styles/extras.css?v=8">
 </head>
-<body data-root="../../">
+<body class="page-katalog" data-root="../../">
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -50,33 +59,31 @@
   </header>
 
   <main id="main-content">
-    <section class="page-head">
+    <section class="page-head page-head--catalog">
       <div class="container">
-        <span class="eyebrow">Koleksi Kami</span>
+        <span class="eyebrow">Katalog Motif</span>
         <h1>Koleksi Kain Batik Tin Gundih</h1>
-        <p>Temukan motif batik yang sesuai selera Anda. Saring berdasarkan teknik pembuatan atau cari langsung nama motif dan bahan kainnya.</p>
+        <p>Temukan motif batik yang sesuai selera Anda. Cari berdasarkan nama motif, kode, atau bahan kainnya.</p>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 2rem;">
+    <section class="section catalog-section">
       <div class="container">
-        <div class="preview-banner" data-preview-banner hidden>
-          <span>Koleksi contoh sedang ditampilkan. Katalog motif terbaru Kampung Batik Tin Gundih akan segera diperbarui.</span>
-        </div>
-
-        <div class="filter-bar">
-          <label class="sr-only" for="catalog-search">Cari motif batik</label>
-          <input id="catalog-search" class="search-input" type="search" placeholder="Cari nama motif, kode, atau bahan..." data-catalog-search>
-
-          <div class="filter-pills" role="group" aria-label="Filter teknik batik">
-            <button type="button" class="filter-pill is-active" data-filter-teknik="Semua" aria-pressed="true">Semua</button>
-            <button type="button" class="filter-pill" data-filter-teknik="Batik Tulis" aria-pressed="false">Batik Tulis</button>
-            <button type="button" class="filter-pill" data-filter-teknik="Batik Cap" aria-pressed="false">Batik Cap</button>
-            <button type="button" class="filter-pill" data-filter-teknik="Kombinasi" aria-pressed="false">Kombinasi</button>
+        <div class="catalog-toolbar">
+          <div class="catalog-toolbar-main">
+            <div class="search-field" role="search">
+              <label class="sr-only" for="catalog-search">Cari motif batik</label>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+              </svg>
+              <input id="catalog-search" class="search-input" type="search" placeholder="Cari nama motif, kode, atau bahan..." data-catalog-search>
+            </div>
+            <div class="filter-pills" role="group" aria-label="Filter teknik batik" hidden></div>
           </div>
+          <p class="catalog-count" role="status" aria-live="polite" aria-atomic="true" data-catalog-count></p>
         </div>
-
-        <p class="catalog-count" role="status" aria-live="polite" aria-atomic="true" data-catalog-count></p>
+        <div data-catalog-feature></div>
         <div class="product-grid" data-catalog-grid></div>
       </div>
     </section>
@@ -136,10 +143,10 @@
     </div>
   </footer>
 
-  <script src="../js/ui/nav.js?v=6" defer></script>
-  <script src="../js/ui/site-config.js?v=6" defer></script>
-  <script src="../js/ui/data-service.js?v=6" defer></script>
-  <script src="../js/ui/catalog-ui.js?v=6" defer></script>
+  <script src="../js/ui/nav.js?v=7" defer></script>
+  <script src="../js/ui/site-config.js?v=7" defer></script>
+  <script src="../js/ui/data-service.js?v=8" defer></script>
+  <script src="../js/ui/catalog-ui.js?v=14" defer></script>
   <script src="../js/ui/contact-ui.js?v=6" defer></script>
 </body>
 </html>

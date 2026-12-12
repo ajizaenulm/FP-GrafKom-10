@@ -55,6 +55,7 @@
         this.emit("setAutoRotate", this.autoRotate);
         this.emit("setActive", this.webglSupported && this.viewMode === "3d");
         if (this.currentProduct && this.webglSupported) {
+          this.setLoading(true);
           this.emit("loadProduct", {
             product: this.currentProduct,
             modelUrl: window.BatikDataService.resolveAssetPath(this.currentModelPath),
@@ -73,7 +74,10 @@
 
       window.addEventListener("batik:viewer-status", (event) => {
         const message = event.detail?.message;
-        if (message) this.setStatusNote(message);
+        if (message) {
+          this.setStatusNote(message);
+          this.setLoading(/^Memuat/.test(message));
+        }
       });
 
       window.addEventListener("batik:viewer-fallback", (event) => {
@@ -84,11 +88,18 @@
           this.webglSupported = false;
         }
         this.viewMode = "photo";
+        this.setLoading(false);
         this.stopPreviewSpin();
         this.emit("setActive", false);
         this.render();
         this.setStatusNote(message);
       });
+    }
+
+    setLoading(isLoading) {
+      if (!this.el.stage) return;
+      this.el.stage.classList.toggle("is-loading", Boolean(isLoading));
+      this.el.stage.setAttribute("aria-busy", String(Boolean(isLoading)));
     }
 
     initResizeObserver() {
@@ -219,6 +230,7 @@
       if (!this.webglSupported) {
         this.viewMode = "photo";
       } else {
+        this.setLoading(true);
         this.emit("loadProduct", {
           product,
           modelUrl: window.BatikDataService.resolveAssetPath(this.currentModelPath),
@@ -238,6 +250,7 @@
         this.viewMode = mode;
       }
       if (this.viewMode === "photo") {
+        this.setLoading(false);
         this.stopPreviewSpin();
         this.emit("setActive", false);
       } else {
@@ -384,7 +397,7 @@
       }
 
       if (this.el.controlsBar) {
-        this.el.controlsBar.querySelectorAll("[data-3d-only]").forEach((ctrl) => {
+        document.querySelectorAll("[data-3d-only]").forEach((ctrl) => {
           ctrl.disabled = showPhoto;
         });
       }

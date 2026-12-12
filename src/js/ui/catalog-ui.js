@@ -4,15 +4,13 @@
 
   const DS = window.BatikDataService;
   const limit = Number(grid.dataset.limit || 0);
-  const banner = document.querySelector("[data-preview-banner]");
   const searchInput = document.querySelector("[data-catalog-search]");
-  const filterButtons = Array.from(document.querySelectorAll("[data-filter-teknik]"));
+  const filterPills = document.querySelector(".filter-pills");
   const countEl = document.querySelector("[data-catalog-count]");
+  const featureSlot = document.querySelector("[data-catalog-feature]");
+  const rich = Boolean(grid.closest(".catalog-section"));
 
-  const { products, isPreview } = await DS.loadCatalog();
-  if (banner) {
-    banner.hidden = !isPreview;
-  }
+  const { products } = await DS.loadCatalog();
 
   let activeTeknik = "Semua";
   let searchQuery = "";
@@ -29,28 +27,65 @@
     return parts.length ? parts.join(", ") : "Detail bahan dan ukuran menunggu data mitra";
   }
 
-  function renderCard(product) {
+  function renderCard(product, index = 0) {
     const thumb =
-      (product.fotoAsli && product.fotoAsli[0]) || product.teksturDepan || "";
+      product.thumbnail ||
+      (product.fotoAsli && product.fotoAsli[0]) ||
+      product.teksturDepan ||
+      "";
     const statusClass =
       product.ketersediaan === "Tersedia" ? "badge-ok" : "badge-warn";
+    const url = detailUrl(product.id);
+    const headingTag = rich ? "h2" : "h3";
 
     return `
-      <article class="product-card">
-        <a class="product-thumb" href="${detailUrl(product.id)}" aria-label="Lihat detail ${product.nama}">
-          <img src="${DS.resolveAssetPath(thumb)}" alt="${product.nama}" loading="lazy">
-          <div class="product-thumb-meta">
-            <span class="badge">${product.teknik || "Batik"}</span>
-            <span class="badge ${statusClass}">${product.ketersediaan || "Cek Mitra"}</span>
-          </div>
+      <article class="product-card product-card--rich">
+        <a class="product-thumb" href="${url}">
+          <img src="${DS.resolveAssetPath(thumb)}" alt="${product.nama}" loading="${index < 2 ? "eager" : "lazy"}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ""}>
+          <span class="badge product-tag product-tag--code">${product.kode || "-"}</span>
+          <span class="badge product-tag product-tag--status ${statusClass}">${product.ketersediaan || "Cek Mitra"}</span>
+          <span class="product-overlay" aria-hidden="true">
+            <span class="product-overlay-cta">
+              Lihat 3D
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            </span>
+          </span>
         </a>
         <div class="product-body">
-          <span class="product-code">${product.kode || "-"}</span>
-          <h3 class="product-title">${product.nama}</h3>
-          <p class="product-specs">${specText(product)}</p>
-          <div class="product-footer">
+          <div class="product-heading">
+            <${headingTag} class="product-title">${product.nama}</${headingTag}>
             <span class="product-price">${DS.formatPrice(product.harga)}</span>
-            <a class="btn btn-secondary btn-sm" href="${detailUrl(product.id)}">Lihat Detail</a>
+          </div>
+          <p class="product-specs">${specText(product)}</p>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderFeatured(product) {
+    const thumb =
+      product.thumbnail ||
+      (product.fotoAsli && product.fotoAsli[0]) ||
+      product.teksturDepan ||
+      "";
+    const statusClass =
+      product.ketersediaan === "Tersedia" ? "badge-ok" : "badge-warn";
+    const url = detailUrl(product.id);
+
+    return `
+      <article class="catalog-feature">
+        <a class="catalog-feature-media" href="${url}">
+          <img src="${DS.resolveAssetPath(thumb)}" alt="${product.nama}" decoding="async" fetchpriority="high">
+          <span class="badge product-tag product-tag--code">${product.kode || "-"}</span>
+          <span class="badge product-tag product-tag--status ${statusClass}">${product.ketersediaan || "Cek Mitra"}</span>
+        </a>
+        <div class="catalog-feature-body">
+          <span class="eyebrow">Sorotan Koleksi</span>
+          <h2 class="catalog-feature-title">${product.nama}</h2>
+          <p class="catalog-feature-specs">${specText(product)}</p>
+          <div class="catalog-feature-actions">
+            <a class="btn btn-primary" href="${url}">Buka Tampilan 3D</a>
+            <a class="catalog-feature-link" href="${url}">Lihat detail <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </article>
@@ -79,16 +114,70 @@
       countEl.textContent = `Menampilkan ${filtered.length} dari ${products.length} koleksi batik`;
     }
 
+    if (featureSlot) featureSlot.innerHTML = "";
+
     if (filtered.length === 0) {
       grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
-          <p><strong>Motif tidak ditemukan.</strong> Coba gunakan kata kunci lain atau pilih kategori teknik berbeda.</p>
+          <p><strong>Motif tidak ditemukan.</strong> Coba kata kunci lain atau tampilkan seluruh koleksi.</p>
+          <button type="button" class="btn btn-secondary btn-sm" data-reset-catalog>Reset pencarian</button>
         </div>
       `;
+      grid.querySelector("[data-reset-catalog]")?.addEventListener("click", resetFilter);
       return;
     }
 
-    grid.innerHTML = filtered.map(renderCard).join("");
+    if (featureSlot && rich) {
+      const [lead, ...rest] = filtered;
+      featureSlot.innerHTML = renderFeatured(lead);
+      grid.innerHTML = rest.map((item, index) => renderCard(item, index + 1)).join("");
+      return;
+    }
+
+    grid.innerHTML = filtered.map((item, index) => renderCard(item, index)).join("");
+  }
+
+  function resetFilter() {
+    activeTeknik = "Semua";
+    searchQuery = "";
+    if (searchInput) searchInput.value = "";
+    filterPills?.querySelectorAll("[data-filter-teknik]").forEach((b) => {
+      const active = b.dataset.filterTeknik === "Semua";
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    render();
+  }
+
+  function initFilters() {
+    if (!filterPills) return;
+    const techniques = [...new Set(products.map((p) => (p.teknik || "").trim()).filter(Boolean))];
+
+    // Tanpa data teknik, filter tidak berguna: sembunyikan agar tidak menyesatkan
+    if (techniques.length === 0) {
+      filterPills.hidden = true;
+      return;
+    }
+
+    filterPills.hidden = false;
+    filterPills.innerHTML = ["Semua", ...techniques]
+      .map((teknik) => {
+        const active = teknik === "Semua";
+        return `<button type="button" class="filter-pill ${active ? "is-active" : ""}" data-filter-teknik="${teknik}" aria-pressed="${active}">${teknik}</button>`;
+      })
+      .join("");
+
+    filterPills.querySelectorAll("[data-filter-teknik]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTeknik = btn.dataset.filterTeknik || "Semua";
+        filterPills.querySelectorAll("[data-filter-teknik]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        render();
+      });
+    });
   }
 
   if (searchInput) {
@@ -98,17 +187,6 @@
     });
   }
 
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeTeknik = btn.dataset.filterTeknik || "Semua";
-      filterButtons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-      render();
-    });
-  });
-
+  initFilters();
   render();
 })();

@@ -4,18 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lihat Kain 3D | Batik Tin Gundih</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#6e3f24">
+  <meta name="description" content="Amati motif batik Kampung Batik Tin Gundih dari segala sudut. Putar, perbesar, dan bandingkan kain 3D dengan foto aslinya.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Batik Tin Gundih">
+  <meta property="og:title" content="Lihat Kain 3D | Batik Tin Gundih">
+  <meta property="og:description" content="Putar dan perbesar kain batik Kampung Batik Tin Gundih dalam tampilan 3D.">
+  <meta property="og:image" content="../../assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" type="font/woff2" href="../vendor/fonts/inter-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../vendor/fonts/playfair-display-500.woff2" crossorigin>
+  <link rel="stylesheet" href="../styles/fonts.css?v=1">
   <link rel="stylesheet" href="../styles/base.css?v=6">
-  <link rel="stylesheet" href="../styles/components.css?v=6">
-  <link rel="stylesheet" href="../styles/pages.css?v=6">
-  <link rel="stylesheet" href="../styles/extras.css?v=6">
+  <link rel="stylesheet" href="../styles/components.css?v=11">
+  <link rel="stylesheet" href="../styles/pages.css?v=32">
+  <link rel="stylesheet" href="../styles/extras.css?v=8">
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        "three": "../vendor/three/three.module.js",
+        "three/addons/": "../vendor/three/addons/"
       }
     }
   </script>
@@ -66,10 +75,6 @@
         <span aria-hidden="true">/</span>
         <span data-breadcrumb-title>Detail Motif</span>
       </nav>
-
-      <div class="preview-banner" data-preview-banner hidden>
-        <span>Koleksi contoh sedang ditampilkan. Detail dan foto motif resmi Kampung Batik Tin Gundih akan segera dilengkapi.</span>
-      </div>
 
       <div class="configurator-layout">
         <!-- Area Visualisasi Kain 3D dan Foto Asli -->
@@ -174,7 +179,7 @@
 
           <div>
             <label class="swatch-section-title" for="model-select" style="display: block;">Bentuk Tampilan</label>
-            <select id="model-select" class="search-input" style="max-width: 100%; width: 100%;" data-model-select>
+            <select id="model-select" class="search-input" style="max-width: 100%; width: 100%;" data-model-select data-3d-only>
               <option value="assets/models/kain.glb">Lembar Kain</option>
               <option value="assets/models/shirt_sketchfab.glb">Kemeja</option>
               <option value="assets/models/blue_blouse.glb">Blus</option>
@@ -202,11 +207,6 @@
             </div>
           </dl>
 
-          <div class="story-box">
-            <div class="swatch-section-title">Cerita di Balik Motif</div>
-            <p data-product-cerita>-</p>
-          </div>
-
           <div class="inquiry-box">
             <div class="swatch-section-title" style="margin-bottom: 0;">Tanyakan ke Pengrajin</div>
             <p class="inquiry-summary" data-inquiry-summary>-</p>
@@ -218,6 +218,11 @@
           </div>
         </aside>
       </div>
+
+      <section class="detail-story" aria-labelledby="detail-story-title">
+        <span class="eyebrow" id="detail-story-title">Cerita di Balik Motif</span>
+        <p class="detail-story-text" data-product-cerita>-</p>
+      </section>
     </div>
   </main>
 
@@ -275,12 +280,12 @@
     </div>
   </footer>
 
-  <script src="../js/ui/nav.js?v=6" defer></script>
-  <script src="../js/ui/site-config.js?v=6" defer></script>
-  <script src="../js/ui/data-service.js?v=6" defer></script>
-  <script src="../js/ui/viewer-bridge.js?v=7" defer></script>
-  <script src="../js/ui/detail-ui.js?v=6" defer></script>
+  <script src="../js/ui/nav.js?v=7" defer></script>
+  <script src="../js/ui/site-config.js?v=7" defer></script>
+  <script src="../js/ui/data-service.js?v=8" defer></script>
+  <script src="../js/ui/viewer-bridge.js?v=8" defer></script>
+  <script src="../js/ui/detail-ui.js?v=7" defer></script>
   <script src="../js/ui/contact-ui.js?v=6" defer></script>
-  <script type="module" src="../js/three/index.js?v=8"></script>
+  <script type="module" src="../js/three/index.js?v=9"></script>
 </body>
 </html>
