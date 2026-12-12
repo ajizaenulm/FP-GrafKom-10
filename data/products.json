@@ -1,8 +1,74 @@
 [
   {
-    "id": "motif-baru-01",
+    "id": "parang-kusuma-pesisir",
+    "kode": "BTG 001",
+    "nama": "Parang Kusuma Pesisir",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Garis diagonal tegas berulang menyerupai ombak laut dan ornamen mlinjon dalam kontras biru toska dan cokelat sogan. Bermakna semangat juang pantang menyerah layaknya ombak menghantam karang, berpadu dengan keteguhan memegang tradisi.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/parang-kusuma-pesisir-depan.webp",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/textures/parang-kusuma-pesisir-depan.webp"
+    ],
+    "thumbnail": "assets/thumbnails/parang-kusuma-pesisir-card.webp",
+    "swatch": "assets/thumbnails/parang-kusuma-pesisir-swatch.webp"
+  },
+  {
+    "id": "tin-kencana",
+    "kode": "BTG 002",
+    "nama": "Tin Kencana",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Ranting pohon Tin berbuah lebat dengan daun hijau tua dan taburan cecek putih di atas latar kuning cerah. Bermakna kejayaan, optimisme, keceriaan, kerukunan gotong royong, serta limpahan keberkahan dan keberuntungan.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/tin-kencana-depan.webp",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/textures/tin-kencana-depan.webp"
+    ],
+    "thumbnail": "assets/thumbnails/tin-kencana-card.webp",
+    "swatch": "assets/thumbnails/tin-kencana-swatch.webp"
+  },
+  {
+    "id": "kembang-sepatu-sulur",
+    "kode": "BTG 003",
+    "nama": "Kembang Sepatu Sulur",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Bunga kelopak lima merah menyala dengan sulur-sulur daun biru yang melengkung luwes di atas gradasi hijau pupus. Bermakna keluwesan dalam bergaul, kreativitas tanpa batas, serta semangat pembaruan yang harmonis khas Kota Surabaya.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/kembang-sepatu-sulur-depan.webp",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/textures/kembang-sepatu-sulur-depan.webp"
+    ],
+    "thumbnail": "assets/thumbnails/kembang-sepatu-sulur-card.webp",
+    "swatch": "assets/thumbnails/kembang-sepatu-sulur-swatch.webp"
+  },
+  {
+    "id": "lereng-kawung-sari",
     "kode": "BTG 004",
-    "nama": "Motif Baru 01",
+    "nama": "Lereng Kawung Sari",
     "bahan": "",
     "teknik": "",
     "dimensi": {
@@ -11,20 +77,20 @@
     },
     "harga": 0,
     "ketersediaan": "Tanya Stok",
-    "cerita": "Nama dan cerita motif ini masih menunggu data resmi dari pemilik Kampung Batik Tin Gundih dan akan segera diperbarui. Hubungi pengrajin untuk informasi lengkap.",
+    "cerita": "Susunan kelopak bunga empat (kawung) yang ditempatkan miring (lereng) dengan sapuan garis bebas di atas dasar merah tegas. Bermakna semangat juang kepahlawanan, ketegasan sikap, dan perjalanan hidup yang terus mendaki menuju kemuliaan.",
     "model": "assets/models/kain.glb",
-    "teksturDepan": "assets/textures/motif-baru-01-depan.jpg",
+    "teksturDepan": "assets/textures/lereng-kawung-sari-depan.webp",
     "teksturBelakang": "",
     "fotoAsli": [
-      "assets/photos/motif-baru-01-1.jpg"
+      "assets/textures/lereng-kawung-sari-depan.webp"
     ],
-    "thumbnail": "assets/thumbnails/motif-baru-01-card.webp?v=2",
-    "swatch": "assets/thumbnails/motif-baru-01-swatch.webp"
+    "thumbnail": "assets/thumbnails/lereng-kawung-sari-card.webp",
+    "swatch": "assets/thumbnails/lereng-kawung-sari-swatch.webp"
   },
   {
-    "id": "motif-baru-02",
+    "id": "rambat-buah-tin",
     "kode": "BTG 005",
-    "nama": "Motif Baru 02",
+    "nama": "Rambat Buah Tin",
     "bahan": "",
     "teknik": "",
     "dimensi": {
@@ -33,20 +99,20 @@
     },
     "harga": 0,
     "ketersediaan": "Tanya Stok",
-    "cerita": "Nama dan cerita motif ini masih menunggu data resmi dari pemilik Kampung Batik Tin Gundih dan akan segera diperbarui. Hubungi pengrajin untuk informasi lengkap.",
+    "cerita": "Sulur tanaman Tin merambat dengan buah bergaris vertikal dan daun lebar dalam teknik pewarnaan colet bergradasi pelangi. Bermakna daya adaptasi tinggi, pertumbuhan yang terus mencari cahaya, serta keterbukaan masyarakat urban Surabaya yang multikultural dan toleran.",
     "model": "assets/models/kain.glb",
-    "teksturDepan": "assets/textures/motif-baru-02-depan.jpg",
+    "teksturDepan": "assets/textures/rambat-buah-tin-depan.webp",
     "teksturBelakang": "",
     "fotoAsli": [
-      "assets/photos/motif-baru-02-1.jpg"
+      "assets/textures/rambat-buah-tin-depan.webp"
     ],
-    "thumbnail": "assets/thumbnails/motif-baru-02-card.webp?v=2",
-    "swatch": "assets/thumbnails/motif-baru-02-swatch.webp"
+    "thumbnail": "assets/thumbnails/rambat-buah-tin-card.webp",
+    "swatch": "assets/thumbnails/rambat-buah-tin-swatch.webp"
   },
   {
-    "id": "motif-baru-03",
+    "id": "daun-semanggi-suroboyo",
     "kode": "BTG 006",
-    "nama": "Motif Baru 03",
+    "nama": "Daun Semanggi Suroboyo",
     "bahan": "",
     "teknik": "",
     "dimensi": {
@@ -55,20 +121,20 @@
     },
     "harga": 0,
     "ketersediaan": "Tanya Stok",
-    "cerita": "Nama dan cerita motif ini masih menunggu data resmi dari pemilik Kampung Batik Tin Gundih dan akan segera diperbarui. Hubungi pengrajin untuk informasi lengkap.",
+    "cerita": "Hamparan daun berhelai tiga berbentuk hati yang saling bertumpuk rapat bergaris kuning terang di atas latar hitam pekat. Bermakna cinta kasih, ketulusan hati, persaudaraan yang erat, serta simbol kesejahteraan masyarakat Surabaya.",
     "model": "assets/models/kain.glb",
-    "teksturDepan": "assets/textures/motif-baru-03-depan.jpg",
+    "teksturDepan": "assets/textures/daun-semanggi-suroboyo-depan.webp",
     "teksturBelakang": "",
     "fotoAsli": [
-      "assets/photos/motif-baru-03-1.jpg"
+      "assets/textures/daun-semanggi-suroboyo-depan.webp"
     ],
-    "thumbnail": "assets/thumbnails/motif-baru-03-card.webp?v=2",
-    "swatch": "assets/thumbnails/motif-baru-03-swatch.webp"
+    "thumbnail": "assets/thumbnails/daun-semanggi-suroboyo-card.webp",
+    "swatch": "assets/thumbnails/daun-semanggi-suroboyo-swatch.webp"
   },
   {
-    "id": "motif-baru-04",
+    "id": "tin-mekar-merah",
     "kode": "BTG 007",
-    "nama": "Motif Baru 04",
+    "nama": "Tin Mekar Merah",
     "bahan": "",
     "teknik": "",
     "dimensi": {
@@ -77,14 +143,168 @@
     },
     "harga": 0,
     "ketersediaan": "Tanya Stok",
-    "cerita": "Nama dan cerita motif ini masih menunggu data resmi dari pemilik Kampung Batik Tin Gundih dan akan segera diperbarui. Hubungi pengrajin untuk informasi lengkap.",
+    "cerita": "Penampang buah Tin yang merekah memperlihatkan biji-biji kecil berkelopak ungu-kuning dengan taburan daun Tin hijau pupus di atas dasar merah marun. Bermakna kejujuran dan keterbukaan hati (blaka suta), keberanian (wani), kerendahan hati, serta harapan tumbuhnya benih keberkahan.",
     "model": "assets/models/kain.glb",
-    "teksturDepan": "assets/textures/motif-baru-04-depan.jpg",
+    "teksturDepan": "assets/textures/tin-mekar-merah-depan.webp",
     "teksturBelakang": "",
     "fotoAsli": [
-      "assets/photos/motif-baru-04-1.jpg"
+      "assets/textures/tin-mekar-merah-depan.webp"
     ],
-    "thumbnail": "assets/thumbnails/motif-baru-04-card.webp?v=2",
-    "swatch": "assets/thumbnails/motif-baru-04-swatch.webp"
+    "thumbnail": "assets/thumbnails/tin-mekar-merah-card.webp",
+    "swatch": "assets/thumbnails/tin-mekar-merah-swatch.webp"
+  },
+  {
+    "id": "kinjeng-semanggi-pesisir",
+    "kode": "BTG 008",
+    "nama": "Kinjeng Semanggi Pesisir",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Dua ekor capung (kinjeng) jingga terbang di atas gelombang bermotif sinar matahari berlatar biru keunguan dengan bingkai vertikal daun semanggi. Bermakna kelincahan, kebebasan berpikir, ketajaman visi menghadapi zaman, serta kesetiaan menjaga kelestarian alam dan kearifan lokal.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/kinjeng-semanggi-pesisir-depan.webp",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/textures/kinjeng-semanggi-pesisir-depan.webp"
+    ],
+    "thumbnail": "assets/thumbnails/kinjeng-semanggi-pesisir-card.webp",
+    "swatch": "assets/thumbnails/kinjeng-semanggi-pesisir-swatch.webp"
+  },
+  {
+    "id": "tin-lembayung",
+    "kode": "BTG 009",
+    "nama": "Tin Lembayung",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Pohon Tin berbuah di atas latar ungu kecokelatan (lembayung), dihiasi ornamen kotak spiral (banji) dan bingkai bilah garis berjajar. Bermakna kebijaksanaan, ketenangan batin, keanggunan, kesinambungan rezeki yang penuh berkah, dan harmoni dalam keberagaman.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/tin-lembayung-depan.webp",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/textures/tin-lembayung-depan.webp"
+    ],
+    "thumbnail": "assets/thumbnails/tin-lembayung-card.webp",
+    "swatch": "assets/thumbnails/tin-lembayung-swatch.webp"
+  },
+  {
+    "id": "kawung-pesisir-tumpal-manggar",
+    "kode": "BTG 010",
+    "nama": "Kawung Pesisir Tumpal Manggar",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Pola geometris kawung, garis gelombang, dan tumpal kuncup bunga kelapa (manggar) berlatar merah-biru. Bermakna kesucian hati, pengendalian diri, dinamika kehidupan pesisir, serta harapan akan kemakmuran.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/kawung-pesisir-tumpal-manggar-depan.webp",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/textures/kawung-pesisir-tumpal-manggar-depan.webp"
+    ],
+    "thumbnail": "assets/thumbnails/kawung-pesisir-tumpal-manggar-card.webp",
+    "swatch": "assets/thumbnails/kawung-pesisir-tumpal-manggar-swatch.webp"
+  },
+  {
+    "id": "tin-hijau",
+    "kode": "BTG 011",
+    "nama": "Tin Hijau",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Buah Tin bulat dengan sulur akar yang menjuntai dan dedaunan Tin menjari di atas latar hijau terang yang segar. Bermakna keberkahan hidup dan ketangguhan jiwa masyarakat Surabaya yang terus bertumbuh, memberi manfaat dan kesejukan bagi sesama.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/tin-hijau-depan.webp",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/textures/tin-hijau-depan.webp"
+    ],
+    "thumbnail": "assets/thumbnails/tin-hijau-card.webp",
+    "swatch": "assets/thumbnails/tin-hijau-swatch.webp"
+  },
+  {
+    "id": "tin-kelam-sogan-pesisir",
+    "kode": "BTG 012",
+    "nama": "Tin Kelam (Sogan Pesisir)",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Pohon buah Tin dan akar serabut beraksen merah marun di atas latar abu-abu gelap (kelam). Bermakna kedewasaan, ketenangan batin, kebijaksanaan, serta pengingat agar tidak melupakan akar budaya asal sejauh apa pun melangkah.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/tin-kelam-sogan-pesisir-depan.webp",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/textures/tin-kelam-sogan-pesisir-depan.webp"
+    ],
+    "thumbnail": "assets/thumbnails/tin-kelam-sogan-pesisir-card.webp",
+    "swatch": "assets/thumbnails/tin-kelam-sogan-pesisir-swatch.webp"
+  },
+  {
+    "id": "kembang-turi-sepatu-pesisir",
+    "kode": "BTG 013",
+    "nama": "Kembang Turi / Sepatu Pesisir",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Jajaran bunga taman yang tumbuh tegak di bagian bawah, dinaungi taburan titik-titik putih di bagian atas. Bermakna kasih sayang tulus yang menuntun menuju kebaikan (truntum), keteguhan prinsip, serta keharuman nama baik keluarga.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/kembang-turi-sepatu-pesisir-depan.webp",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/textures/kembang-turi-sepatu-pesisir-depan.webp"
+    ],
+    "thumbnail": "assets/thumbnails/kembang-turi-sepatu-pesisir-card.webp",
+    "swatch": "assets/thumbnails/kembang-turi-sepatu-pesisir-swatch.webp"
+  },
+  {
+    "id": "rambat-tin-merah",
+    "kode": "BTG 014",
+    "nama": "Rambat Tin Merah",
+    "bahan": "",
+    "teknik": "",
+    "dimensi": {
+      "panjangCm": 0,
+      "lebarCm": 0
+    },
+    "harga": 0,
+    "ketersediaan": "Tanya Stok",
+    "cerita": "Sulur pohon dan buah Tin dalam goresan lilin putih bersih di atas latar merah marun pekat dengan bingkai garis geometris di tepi bawah. Bermakna keberanian (wani) yang dilandasi niat suci, ketegasan prinsip hidup, serta keseimbangan antara dinamika kota dan ketenteraman sosial.",
+    "model": "assets/models/kain.glb",
+    "teksturDepan": "assets/textures/rambat-tin-merah-depan.webp",
+    "teksturBelakang": "",
+    "fotoAsli": [
+      "assets/textures/rambat-tin-merah-depan.webp"
+    ],
+    "thumbnail": "assets/thumbnails/rambat-tin-merah-card.webp",
+    "swatch": "assets/thumbnails/rambat-tin-merah-swatch.webp"
   }
 ]

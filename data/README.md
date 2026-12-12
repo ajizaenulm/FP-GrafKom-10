@@ -31,4 +31,4 @@ Isi `products.json` baru dimasukkan setelah data produk, foto asli, dan tekstur 
 
 ## Motif Tambahan (`src/js/ui/site-config.js`)
 
-Empat motif baru (`motif-baru-01` sampai `motif-baru-04`, kode `BTG 004`-`BTG 007`) didefinisikan di `src/js/ui/site-config.js` dengan skema yang sama dan otomatis digabung ke katalog (tanpa menggandakan `id`). Nama, bahan, teknik, ukuran, harga, dan cerita masih berupa data sementara karena menunggu data resmi pemilik. Setelah data lengkap, perbarui field tersebut atau pindahkan objeknya ke `data/products.json`.
+Katalog kini memuat 14 motif dari PDF `KATALOG DIGITAL BATIK TIN GUNDIH` (Des 2026). Setiap entri di `data/products.json` memuat nama, cerita/makna, tekstur 3D, thumbnail kartu, dan swatch. Harga, bahan, teknik, serta ukuran masih menunggu data resmi mitra sehingga ditampilkan sebagai "Tanya Harga"/"Tanya Stok".

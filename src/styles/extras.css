@@ -132,6 +132,18 @@
   color: var(--accent-active);
 }
 
+.contact-card--primary .btn-secondary {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--accent);
+}
+
+.contact-card--primary .btn-secondary:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+  color: var(--accent-active);
+}
+
 .contact-actions {
   display: flex;
   flex-wrap: wrap;

@@ -114,9 +114,10 @@
 }
 
 .nav-link[aria-current="page"] {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
   font-weight: 600;
+  box-shadow: 0 1px 3px rgba(43, 27, 16, 0.18);
 }
 
 @media (min-width: 820px) {
@@ -443,6 +444,18 @@
 
 .footer-cta-link:hover {
   color: var(--accent-hover) !important;
+}
+
+.footer-address-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(110, 63, 36, 0.35);
+  text-underline-offset: 3px;
+}
+
+.footer-address-link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
 .footer-bottom {
