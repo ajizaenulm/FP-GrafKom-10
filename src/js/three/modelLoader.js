@@ -46,15 +46,43 @@ function resolveTextureRepeat(modelUrl, uvSpan) {
   return Math.max(0.05, Math.min(repeat, 8));
 }
 
+const MATERIAL_TEXTURE_KEYS = [
+  "map",
+  "normalMap",
+  "roughnessMap",
+  "metalnessMap",
+  "aoMap",
+  "emissiveMap",
+  "alphaMap",
+  "bumpMap",
+  "displacementMap",
+  "lightMap",
+  "specularMap",
+  "clearcoatMap",
+  "clearcoatNormalMap",
+  "clearcoatRoughnessMap",
+  "sheenColorMap",
+  "sheenRoughnessMap",
+  "transmissionMap",
+  "thicknessMap"
+];
+
 function isClothModelUrl(modelUrl) {
   return /(?:^|\/)kain\.glb(?:[?#]|$)/i.test(modelUrl || "");
 }
 
-function disposeMaterial(material) {
+// [fn] disposeMaterial: bersihkan material glTF lama beserta tekstur bawaannya yang tidak dipakai lagi
+function disposeMaterial(material, keepTextures = null) {
   if (!material) return;
   const list = Array.isArray(material) ? material : [material];
   for (const mat of list) {
     if (!mat) continue;
+    for (const key of MATERIAL_TEXTURE_KEYS) {
+      const tex = mat[key];
+      if (tex && tex.isTexture && (!keepTextures || !keepTextures.has(tex))) {
+        tex.dispose();
+      }
+    }
     mat.dispose();
   }
 }
@@ -241,23 +269,43 @@ export function createModelLoader(renderer) {
 
   const modelCache = new Map();
   const textureCache = new Map();
+  const loadedModels = new Set();
+  const loadedTextures = new Set();
+  const borrowedTextures = new Set();
   const createdMaterials = new Set();
+  let isDisposed = false;
 
   const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 8);
   const weaveMaps = createProceduralWeaveMaps(maxAnisotropy);
 
+  // [fn] disposeModelEntry: bebaskan seluruh geometri pada satu model entry
+  function disposeModelEntry(entry) {
+    if (!entry?.pivot) return;
+    entry.pivot.traverse((child) => {
+      if (child.isMesh && child.geometry) {
+        child.geometry.dispose();
+      }
+    });
+  }
+
+  // [fn] loadTexture: muat dan cache promise tekstur motif batik agar klik cepat tidak menggandakan unduhan
   function loadTexture(textureUrl) {
     if (!textureUrl) {
       return Promise.resolve(null);
     }
     if (textureCache.has(textureUrl)) {
-      return Promise.resolve(textureCache.get(textureUrl));
+      return textureCache.get(textureUrl);
     }
 
-    return new Promise((resolve, reject) => {
+    const promise = new Promise((resolve, reject) => {
       textureLoader.load(
         textureUrl,
         (texture) => {
+          if (isDisposed) {
+            texture.dispose();
+            resolve(null);
+            return;
+          }
           texture.colorSpace = THREE.SRGBColorSpace;
           // glTF menggunakan origin UV top-left.
           texture.flipY = false;
@@ -265,15 +313,19 @@ export function createModelLoader(renderer) {
           texture.wrapT = THREE.RepeatWrapping;
           texture.anisotropy = maxAnisotropy;
           texture.needsUpdate = true;
-          textureCache.set(textureUrl, texture);
+          loadedTextures.add(texture);
           resolve(texture);
         },
         undefined,
         (err) => {
+          textureCache.delete(textureUrl);
           reject(err || new Error(`Gagal memuat tekstur: ${textureUrl}`));
         }
       );
     });
+
+    textureCache.set(textureUrl, promise);
+    return promise;
   }
 
   function normalizeModel(gltfScene, isCloth) {
@@ -333,6 +385,17 @@ export function createModelLoader(renderer) {
         targetMeshes.push(child);
       } else {
         const sourceMat = Array.isArray(child.material) ? child.material[0] : child.material;
+        const keepTextures = new Set();
+        const keptNormal = sourceMat?.normalMap || null;
+        const keptAo = sourceMat?.aoMap || null;
+        if (keptNormal) {
+          keepTextures.add(keptNormal);
+          borrowedTextures.add(keptNormal);
+        }
+        if (keptAo) {
+          keepTextures.add(keptAo);
+          borrowedTextures.add(keptAo);
+        }
         const nextMat = new THREE.MeshPhysicalMaterial({
           color: 0xffffff,
           roughness: 0.90,
@@ -340,13 +403,13 @@ export function createModelLoader(renderer) {
           sheen: 0.12,
           sheenRoughness: 0.84,
           sheenColor: new THREE.Color(0xeae2d6),
-          normalMap: sourceMat?.normalMap || weaveMaps.normalMap,
+          normalMap: keptNormal || weaveMaps.normalMap,
           normalScale: new THREE.Vector2(0.12, 0.12),
-          aoMap: sourceMat?.aoMap || null,
+          aoMap: keptAo,
           side: THREE.DoubleSide
         });
         createdMaterials.add(nextMat);
-        disposeMaterial(child.material);
+        disposeMaterial(child.material, keepTextures);
         child.material = nextMat;
         targetMeshes.push(child);
       }
@@ -362,25 +425,40 @@ export function createModelLoader(renderer) {
     };
   }
 
+  // [fn] loadModel: muat dan cache promise model .glb agar unduhan paralel tidak ganda
   function loadModel(modelUrl) {
     if (modelCache.has(modelUrl)) {
-      return Promise.resolve(modelCache.get(modelUrl));
+      return modelCache.get(modelUrl);
     }
 
-    return new Promise((resolve, reject) => {
+    const promise = new Promise((resolve, reject) => {
       gltfLoader.load(
         modelUrl,
         (gltf) => {
+          if (isDisposed) {
+            gltf.scene.traverse((child) => {
+              if (child.isMesh) {
+                child.geometry?.dispose();
+                disposeMaterial(child.material);
+              }
+            });
+            resolve(null);
+            return;
+          }
           const entry = normalizeModel(gltf.scene, isClothModelUrl(modelUrl));
-          modelCache.set(modelUrl, entry);
+          loadedModels.add(entry);
           resolve(entry);
         },
         undefined,
         (err) => {
+          modelCache.delete(modelUrl);
           reject(err || new Error(`Gagal memuat model 3D: ${modelUrl}`));
         }
       );
     });
+
+    modelCache.set(modelUrl, promise);
+    return promise;
   }
 
   function applyTexture(entry, texture, backTexture, product, modelUrl) {
@@ -441,7 +519,7 @@ export function createModelLoader(renderer) {
   async function loadProductAsset({ modelUrl, textureUrl, backTextureUrl, product }) {
     const [entry, texture, backTexture] = await Promise.all([
       loadModel(modelUrl),
-      loadTexture(textureUrl).catch(() => null),
+      textureUrl ? loadTexture(textureUrl) : Promise.resolve(null),
       backTextureUrl ? loadTexture(backTextureUrl).catch(() => null) : Promise.resolve(null)
     ]);
     applyTexture(entry, texture, backTexture, product, modelUrl);
@@ -449,16 +527,14 @@ export function createModelLoader(renderer) {
   }
 
   function disposeAll() {
-    for (const entry of modelCache.values()) {
-      entry.pivot.traverse((child) => {
-        if (child.isMesh && child.geometry) {
-          child.geometry.dispose();
-        }
-      });
+    isDisposed = true;
+    for (const entry of loadedModels) {
+      disposeModelEntry(entry);
       if (entry.tiledMaps) {
         entry.tiledMaps.forEach((map) => map.dispose());
       }
     }
+    loadedModels.clear();
     modelCache.clear();
 
     for (const mat of createdMaterials) {
@@ -466,10 +542,16 @@ export function createModelLoader(renderer) {
     }
     createdMaterials.clear();
 
-    for (const tex of textureCache.values()) {
+    for (const tex of loadedTextures) {
       tex.dispose();
     }
+    loadedTextures.clear();
     textureCache.clear();
+
+    for (const tex of borrowedTextures) {
+      tex.dispose();
+    }
+    borrowedTextures.clear();
 
     weaveMaps.normalMap.dispose();
     weaveMaps.roughnessMap.dispose();
