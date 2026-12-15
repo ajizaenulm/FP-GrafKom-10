@@ -20,11 +20,19 @@ Catatan sumber, pemilik, izin penggunaan, serta perubahan untuk seluruh aset di 
 
 | Path File | Jenis | Sumber / Pemilik | Izin Mitra | Catatan Pengolahan |
 | --- | --- | --- | --- | --- |
-| `assets/textures/motif-baru-01-depan.jpg` | Tekstur depan motif baru 1 | Foto dari pemilik/mitra Kampung Batik Tin Gundih | Menunggu konfirmasi tertulis mitra | Dipotong untuk membuang tepi kain/latar, diubah ukuran maks. 1024 px, JPEG |
-| `assets/photos/motif-baru-01-1.jpg` | Foto asli motif baru 1 | Foto dari pemilik/mitra Kampung Batik Tin Gundih | Menunggu konfirmasi tertulis mitra | Foto utuh, diubah ukuran maks. 1000 px, JPEG |
-| `assets/textures/motif-baru-02-depan.jpg` | Tekstur depan motif baru 2 | Foto dari pemilik/mitra Kampung Batik Tin Gundih | Menunggu konfirmasi tertulis mitra | Dipotong untuk membuang tepi kain/latar, diubah ukuran maks. 1024 px, JPEG |
-| `assets/photos/motif-baru-02-1.jpg` | Foto asli motif baru 2 | Foto dari pemilik/mitra Kampung Batik Tin Gundih | Menunggu konfirmasi tertulis mitra | Foto utuh, diubah ukuran maks. 1000 px, JPEG |
-| `assets/textures/motif-baru-03-depan.jpg` | Tekstur depan motif baru 3 | Foto dari pemilik/mitra Kampung Batik Tin Gundih | Menunggu konfirmasi tertulis mitra | Dipotong untuk membuang tepi kain/latar, diubah ukuran maks. 1024 px, JPEG |
-| `assets/photos/motif-baru-03-1.jpg` | Foto asli motif baru 3 | Foto dari pemilik/mitra Kampung Batik Tin Gundih | Menunggu konfirmasi tertulis mitra | Foto utuh, diubah ukuran maks. 1000 px, JPEG |
-| `assets/textures/motif-baru-04-depan.jpg` | Tekstur depan motif baru 4 | Foto dari pemilik/mitra Kampung Batik Tin Gundih | Menunggu konfirmasi tertulis mitra | Dipotong untuk membuang tepi kain/latar, diubah ukuran maks. 1024 px, JPEG |
-| `assets/photos/motif-baru-04-1.jpg` | Foto asli motif baru 4 | Foto dari pemilik/mitra Kampung Batik Tin Gundih | Menunggu konfirmasi tertulis mitra | Foto utuh, diubah ukuran maks. 1000 px, JPEG |
+| `assets/textures/<slug>-depan.webp` (14 motif) | Tekstur 3D motif pada kain dan pakaian | PDF `KATALOG DIGITAL BATIK TIN GUNDIH` (Des 2026) | Menunggu konfirmasi tertulis mitra | Potongan bidang motif 1024×1024, WebP |
+| `assets/thumbnails/<slug>-card.webp` (14 motif) | Thumbnail kartu katalog | Turunan halaman PDF yang sama | Menunggu konfirmasi tertulis mitra | Potongan 4:5, 560×700 px, WebP |
+| `assets/thumbnails/<slug>-swatch.webp` (14 motif) | Thumbnail pemilih motif | Turunan halaman PDF yang sama | Menunggu konfirmasi tertulis mitra | Potongan persegi, 180×180 px, WebP |
+| `assets/photos/hero-batik-tin-gundih.webp` | Latar hero Beranda (etalase batik) | Foto `WhatsApp Image 2026-09-23 at 20.27.11 (1).jpeg` dari mitra Kampung Batik Tin Gundih | Menunggu konfirmasi tertulis mitra | Foto tanpa orang; dipotong ke rasio 8:3, dipertajam, diperbesar ke 2400 px, WebP |
+| `assets/photos/katalog-batik-tin-gundih.webp` | Latar header halaman Koleksi | Foto mitra `WhatsApp Image 2026-09-23 at 20.27.14 (1).jpeg` dari Kampung Batik Tin Gundih | Menunggu konfirmasi tertulis mitra | Foto tanpa orang; dipotong untuk mengecualikan logo sponsor, dipertajam, 1800×818 px, WebP |
+| `assets/photos/hero-batik-tin-gundih-1200.webp` | Versi latar hero untuk layar kecil | Foto yang sama dari mitra Kampung Batik Tin Gundih | Menunggu konfirmasi tertulis mitra | Potongan tegak 1200×1100 px, dipertajam, WebP |
+| `assets/og-image.jpg` | Gambar pratinjau tautan (Open Graph) | Turunan foto hero | Menunggu konfirmasi tertulis mitra | 1200×630 px, JPEG |
+| `assets/favicon.svg` | Ikon situs | Dibuat sendiri untuk proyek | - | SVG, motif kawung sederhana |
+
+## Pustaka Pihak Ketiga (`src/vendor/`)
+
+| Pustaka | Versi | Lisensi | Catatan |
+| --- | --- | --- | --- |
+| three.js (`three.module.js`, `OrbitControls`, `GLTFLoader`, `RoomEnvironment`, `BufferGeometryUtils`) | 0.169.0 | MIT (`src/vendor/three/LICENSE`) | Disimpan lokal agar tampilan 3D tetap berjalan tanpa internet |
+| Inter | - | SIL Open Font License | Subset latin, `src/vendor/fonts/inter-400.woff2` |
+| Playfair Display | - | SIL Open Font License | Subset latin, `src/vendor/fonts/playfair-display-500.woff2` |

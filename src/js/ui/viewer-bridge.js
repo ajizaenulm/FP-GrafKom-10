@@ -1,7 +1,3 @@
-/* Penghubung antarmuka frontend (src/js/ui/) dan modul Three.js (src/js/three/).
-   Menangani deteksi WebGL otomatis, pratinjau kain interaktif (drag, tombol putar, zoom, skala),
-   prefers-reduced-motion, ResizeObserver, serta alih otomatis ke foto asli. */
-
 (function initViewerBridge() {
   function detectWebGL() {
     try {
@@ -36,11 +32,75 @@
       this.currentProduct = null;
       this.currentModelPath = "assets/models/kain.glb";
       this.currentModelLabel = "Lembar Kain";
+      this.needsReload = false;
       this.resizeObserver = null;
 
       this.initResizeObserver();
       this.initKeyboardControls();
       this.initPointerDrag();
+      this.initThreeBridgeEvents();
+    }
+
+    initThreeBridgeEvents() {
+      const syncViewerReady = () => {
+        this.stopPreviewSpin();
+        this.render();
+        const rect = this.el.stage?.getBoundingClientRect();
+        if (rect && rect.width > 0 && rect.height > 0) {
+          this.emit("resize", {
+            width: Math.round(rect.width),
+            height: Math.round(rect.height)
+          });
+        }
+        this.emit("setScale", this.scale);
+        this.emit("setAutoRotate", this.autoRotate);
+        this.emit("setActive", this.webglSupported && this.viewMode === "3d");
+        this.emitCurrentProduct();
+      };
+
+      window.addEventListener("batik:viewer-ready", syncViewerReady);
+      if (window.Batik3DViewer) {
+        syncViewerReady();
+      }
+
+      window.addEventListener("batik:viewer-status", (event) => {
+        const message = event.detail?.message;
+        if (message) {
+          this.setStatusNote(message);
+          this.setLoading(/^Memuat/.test(message));
+        }
+      });
+
+      window.addEventListener("batik:viewer-fallback", (event) => {
+        const reason = event.detail?.reason || "error";
+        const message =
+          event.detail?.message || "Tampilan 3D tidak tersedia. Menampilkan foto produk asli.";
+        if (reason === "no-webgl" || reason === "init-error" || reason === "context-lost") {
+          this.webglSupported = false;
+        }
+        if (reason === "load-error") {
+          this.needsReload = true;
+        }
+        this.viewMode = "photo";
+        this.setLoading(false);
+        this.stopPreviewSpin();
+        this.emit("setActive", false);
+        this.render();
+        this.setStatusNote(message);
+      });
+
+      window.addEventListener("batik:viewer-restored", (event) => {
+        const message = event.detail?.message || "Tampilan 3D dipulihkan.";
+        this.webglSupported = true;
+        this.setViewMode("3d");
+        this.setStatusNote(message);
+      });
+    }
+
+    setLoading(isLoading) {
+      if (!this.el.stage) return;
+      this.el.stage.classList.toggle("is-loading", Boolean(isLoading));
+      this.el.stage.setAttribute("aria-busy", String(Boolean(isLoading)));
     }
 
     initResizeObserver() {
@@ -152,15 +212,24 @@
     }
 
     emit(action, payload) {
-      window.dispatchEvent(
-        new CustomEvent("batik:viewer-command", {
-          detail: { action, payload }
-        })
-      );
       const viewer = window.Batik3DViewer;
       if (viewer && typeof viewer[action] === "function") {
         viewer[action](payload);
       }
+    }
+
+    emitCurrentProduct() {
+      if (!this.currentProduct || !this.webglSupported) return;
+      this.needsReload = false;
+      this.setLoading(true);
+      this.emit("loadProduct", {
+        product: this.currentProduct,
+        modelUrl: window.BatikDataService.resolveAssetPath(this.currentModelPath),
+        textureUrl: window.BatikDataService.resolveAssetPath(this.currentProduct.teksturDepan),
+        backTextureUrl: this.currentProduct.teksturBelakang
+          ? window.BatikDataService.resolveAssetPath(this.currentProduct.teksturBelakang)
+          : ""
+      });
     }
 
     setProduct(product, modelPath, modelLabel) {
@@ -171,11 +240,7 @@
       if (!this.webglSupported) {
         this.viewMode = "photo";
       } else {
-        this.emit("loadProduct", {
-          product,
-          modelUrl: window.BatikDataService.resolveAssetPath(this.currentModelPath),
-          textureUrl: window.BatikDataService.resolveAssetPath(product.teksturDepan)
-        });
+        this.emitCurrentProduct();
       }
       this.render();
     }
@@ -187,9 +252,17 @@
         this.viewMode = mode;
       }
       if (this.viewMode === "photo") {
+        this.setLoading(false);
         this.stopPreviewSpin();
-      } else if (this.autoRotate) {
-        this.startPreviewSpin();
+        this.emit("setActive", false);
+      } else {
+        this.emit("setActive", true);
+        if (this.needsReload) {
+          this.emitCurrentProduct();
+        }
+        if (this.autoRotate) {
+          this.startPreviewSpin();
+        }
       }
       this.render();
       this.setStatusNote(
@@ -329,7 +402,7 @@
       }
 
       if (this.el.controlsBar) {
-        this.el.controlsBar.querySelectorAll("[data-3d-only]").forEach((ctrl) => {
+        document.querySelectorAll("[data-3d-only]").forEach((ctrl) => {
           ctrl.disabled = showPhoto;
         });
       }
