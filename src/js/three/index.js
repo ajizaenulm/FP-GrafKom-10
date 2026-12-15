@@ -9,7 +9,6 @@ import { setupLighting } from "./lighting.js";
 import { createControls } from "./controls.js";
 import { createModelLoader } from "./modelLoader.js?v=2";
 
-// [fn] initBatik3DViewer: inisialisasi utama viewer 3D dan registrasi window.Batik3DViewer
 function initBatik3DViewer() {
   const canvas = document.getElementById("batik-3d-canvas");
   if (!canvas) return;
@@ -40,7 +39,6 @@ function initBatik3DViewer() {
   let isContextLost = false;
   let isDisposed = false;
 
-  // [fn] renderFrame: loop render per frame
   function renderFrame() {
     if (isDisposed || !isActive || isContextLost || document.hidden) {
       rafId = null;
@@ -51,13 +49,11 @@ function initBatik3DViewer() {
     rafId = requestAnimationFrame(renderFrame);
   }
 
-  // [fn] startLoop: mulai animasi requestAnimationFrame
   function startLoop() {
     if (rafId !== null || isDisposed || !isActive || isContextLost || document.hidden) return;
     rafId = requestAnimationFrame(renderFrame);
   }
 
-  // [fn] stopLoop: hentikan animasi requestAnimationFrame
   function stopLoop() {
     if (rafId !== null) {
       cancelAnimationFrame(rafId);
@@ -78,8 +74,6 @@ function initBatik3DViewer() {
     }
   });
 
-  // [fn] handleVisibility: jeda render saat tab browser tidak aktif
-  // [fn] syncStageSize: sinkronkan ukuran kanvas dengan .viewer-stage (termasuk saat resize mobile)
   function syncStageSize() {
     if (isDisposed) return;
     const stage = canvas.parentElement;
@@ -107,15 +101,14 @@ function initBatik3DViewer() {
   };
   document.addEventListener("visibilitychange", handleVisibility);
 
-  // [fn] syncShadowFloor: posisikan bidang contact shadow tepat di bawah model aktif
   function syncShadowFloor() {
     if (!activeModelEntry) return;
     lighting.setShadowFloorY(-activeModelEntry.normalizedHalfHeight * currentScale);
   }
 
-  // [fn] loadProduct: muat model .glb dan tekstur motif terpilih
   async function loadProduct({ product, modelUrl, textureUrl, backTextureUrl } = {}) {
     if (isDisposed || !modelUrl) return;
+    // Abaikan hasil load lama jika pengguna sudah berpindah produk.
     const token = ++loadToken;
     const motifName = product?.nama || "kain batik";
     notifyStatus(`Memuat model 3D untuk ${motifName}...`);
@@ -150,14 +143,12 @@ function initBatik3DViewer() {
     }
   }
 
-  // [fn] rotateBy: teruskan rotasi kamera dari UI
   function rotateBy(payload = {}) {
     const yaw = Number(payload.yaw) || 0;
     const pitch = Number(payload.pitch) || 0;
     cameraControls.rotateBy(yaw, pitch);
   }
 
-  // [fn] resize: sesuaikan ukuran kanvas saat stage berubah
   function resize(payload = {}) {
     if (isDisposed) return;
     const width = Number(payload.width) || canvas.parentElement?.clientWidth || 640;
@@ -165,7 +156,6 @@ function initBatik3DViewer() {
     sceneCtx.resize(width, height);
   }
 
-  // [fn] setScale: atur skala model 3D dari slider Ukuran
   function setScale(scale) {
     const clamped = Math.min(1.4, Math.max(0.7, Number(scale) || 1.0));
     currentScale = clamped;
@@ -175,22 +165,18 @@ function initBatik3DViewer() {
     }
   }
 
-  // [fn] zoomIn: perbesar tampilan
   function zoomIn() {
     cameraControls.zoomIn();
   }
 
-  // [fn] zoomOut: perkecil tampilan
   function zoomOut() {
     cameraControls.zoomOut();
   }
 
-  // [fn] setAutoRotate: aktif/nonaktifkan putar otomatis
   function setAutoRotate(enabled) {
     cameraControls.setAutoRotate(enabled);
   }
 
-  // [fn] resetView: kembalikan skala dan kamera ke posisi awal
   function resetView() {
     currentScale = 1.0;
     if (activeModelEntry) {
@@ -200,7 +186,6 @@ function initBatik3DViewer() {
     cameraControls.resetView();
   }
 
-  // [fn] setActive: aktif/nonaktifkan render loop (mode 3D vs Foto Asli)
   function setActive(active) {
     isActive = Boolean(active);
     if (isActive) {
@@ -210,7 +195,6 @@ function initBatik3DViewer() {
     }
   }
 
-  // [fn] dispose: bersihkan seluruh resource WebGL saat halaman ditutup
   function dispose() {
     if (isDisposed) return;
     isDisposed = true;

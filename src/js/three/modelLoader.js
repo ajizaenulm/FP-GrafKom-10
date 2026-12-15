@@ -3,8 +3,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const TARGET_MODEL_SIZE = 1.95;
 
-// [fn] resolveMotifTiles: berapa kali motif sebaiknya tampil melintang pada tiap bentuk
-// Nilainya berupa jumlah ubin, bukan repeat mentah, karena tiap model punya rentang UV berbeda.
+// Jumlah ubin target (bukan repeat mentah) karena rentang UV tiap model berbeda.
 const MOTIF_TILE_PRESETS = [
   [/kain\.glb/i, 1],
   [/shirt|tshirt|blouse|pants/i, 2.6],
@@ -19,7 +18,6 @@ function resolveMotifTiles(modelUrl) {
   return 2;
 }
 
-// [fn] measureUvSpan: ukur rentang UV terbesar; dipakai agar kepadatan motif seragam antar model
 function measureUvSpan(meshes) {
   let span = 0;
   for (const mesh of meshes) {
@@ -42,19 +40,16 @@ function measureUvSpan(meshes) {
   return span > 0.0001 ? span : 1;
 }
 
-// [fn] resolveTextureRepeat: repeat = ubin yang diinginkan / rentang UV model
 function resolveTextureRepeat(modelUrl, uvSpan) {
   const tiles = resolveMotifTiles(modelUrl);
   const repeat = tiles / (uvSpan || 1);
   return Math.max(0.05, Math.min(repeat, 8));
 }
 
-// [fn] isClothModelUrl: cek apakah URL menunjuk ke kain.glb
 function isClothModelUrl(modelUrl) {
   return /(?:^|\/)kain\.glb(?:[?#]|$)/i.test(modelUrl || "");
 }
 
-// [fn] disposeMaterial: bersihkan material glTF lama
 function disposeMaterial(material) {
   if (!material) return;
   const list = Array.isArray(material) ? material : [material];
@@ -64,7 +59,6 @@ function disposeMaterial(material) {
   }
 }
 
-// [fn] resolveFabricPreset: tentukan parameter PBR kain & sisi belakang dari metadata bahan/teknik
 function resolveFabricPreset(product) {
   const bahan = String(product?.bahan || "").toLowerCase();
   const teknik = String(product?.teknik || "").toLowerCase();
@@ -96,7 +90,7 @@ function resolveFabricPreset(product) {
     };
   }
 
-  // Batik Tulis (nerusi) tembus dua sisi sehingga sisi belakang lebih mendekati sisi depan
+  // Batik tulis (nerusi) tembus dua sisi sehingga warna belakang mendekati depan.
   if (teknik.includes("tulis") && !teknik.includes("cap")) {
     preset.backAttenuation = 0.93;
     preset.backSaturation = 0.90;
@@ -105,10 +99,9 @@ function resolveFabricPreset(product) {
   return preset;
 }
 
-// [fn] createProceduralWeaveMaps: buat normalMap & roughnessMap tenunan katun prosedural
 function createProceduralWeaveMaps(maxAnisotropy) {
   const size = 128;
-  const threads = 8; // jumlah pasang benang pakan/lungsi per ubin
+  const threads = 8;
   const heights = new Float32Array(size * size);
 
   for (let y = 0; y < size; y++) {
@@ -127,21 +120,19 @@ function createProceduralWeaveMaps(maxAnisotropy) {
         ? 0.65 * warpProfile + 0.35 * weftProfile * 0.6
         : 0.65 * weftProfile + 0.35 * warpProfile * 0.6;
 
-      // Tambah mikro-variasi deterministik agar serat tidak terlalu steril
+      // Noise deterministik agar serat kain tidak terlihat seragam.
       const grain = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
       const noise = (grain - Math.floor(grain) - 0.5) * 0.08;
       heights[y * size + x] = Math.max(0, Math.min(1, weaveHeight + noise));
     }
   }
 
-  // Normal map (tangent space) dari gradien heightfield
   const normalCanvas = document.createElement("canvas");
   normalCanvas.width = size;
   normalCanvas.height = size;
   const nCtx = normalCanvas.getContext("2d");
   const nImg = nCtx.createImageData(size, size);
 
-  // Roughness map dari tinggi serat (cekungan antar benang sedikit lebih kasar)
   const roughCanvas = document.createElement("canvas");
   roughCanvas.width = size;
   roughCanvas.height = size;
@@ -200,7 +191,6 @@ function createProceduralWeaveMaps(maxAnisotropy) {
   return { normalMap, roughnessMap };
 }
 
-// [fn] attachBackfaceShader: dukung teksturBelakang atau peredaman halus pada sisi belakang kain
 function attachBackfaceShader(material) {
   const uniforms = {
     uBackAttenuation: { value: 0.86 },
@@ -244,7 +234,6 @@ function attachBackfaceShader(material) {
   material.customProgramCacheKey = () => "batik-cloth-backface-v1";
 }
 
-// [fn] createModelLoader: buat loader .glb & tekstur beserta cache dan material kain PBR
 export function createModelLoader(renderer) {
   const gltfLoader = new GLTFLoader();
   const textureLoader = new THREE.TextureLoader();
@@ -257,7 +246,6 @@ export function createModelLoader(renderer) {
   const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 8);
   const weaveMaps = createProceduralWeaveMaps(maxAnisotropy);
 
-  // [fn] loadTexture: muat dan cache tekstur motif batik
   function loadTexture(textureUrl) {
     if (!textureUrl) {
       return Promise.resolve(null);
@@ -271,6 +259,7 @@ export function createModelLoader(renderer) {
         textureUrl,
         (texture) => {
           texture.colorSpace = THREE.SRGBColorSpace;
+          // glTF menggunakan origin UV top-left.
           texture.flipY = false;
           texture.wrapS = THREE.RepeatWrapping;
           texture.wrapT = THREE.RepeatWrapping;
@@ -287,7 +276,6 @@ export function createModelLoader(renderer) {
     });
   }
 
-  // [fn] normalizeModel: pusatkan pivot, normalkan skala, aktifkan bayangan, dan siapkan PBR kain
   function normalizeModel(gltfScene, isCloth) {
     const pivot = new THREE.Group();
     pivot.name = isCloth ? "BatikClothPivot" : "BatikModelPivot";
@@ -309,7 +297,6 @@ export function createModelLoader(renderer) {
     wrapper.scale.setScalar(scaleFactor);
     pivot.add(wrapper);
 
-    // Siapkan material PBR terkendali untuk setiap mesh agar pergantian motif cepat & bebas leak
     const targetMeshes = [];
     const clothMaterial = isCloth
       ? new THREE.MeshPhysicalMaterial({
@@ -334,7 +321,7 @@ export function createModelLoader(renderer) {
     gltfScene.traverse((child) => {
       if (!child.isMesh) return;
       child.castShadow = true;
-      // Nonaktifkan receiveShadow pada kain tipis DoubleSide agar tidak muncul artefak belang di lipatan
+      // Hindari self-shadow acne pada mesh kain tipis DoubleSide.
       child.receiveShadow = !isCloth;
 
       const hasUv = Boolean(child.geometry?.attributes?.uv);
@@ -345,7 +332,6 @@ export function createModelLoader(renderer) {
         child.material = clothMaterial;
         targetMeshes.push(child);
       } else {
-        // Best-effort untuk model pakaian/tas: gunakan MeshPhysicalMaterial kain ringan
         const sourceMat = Array.isArray(child.material) ? child.material[0] : child.material;
         const nextMat = new THREE.MeshPhysicalMaterial({
           color: 0xffffff,
@@ -376,7 +362,6 @@ export function createModelLoader(renderer) {
     };
   }
 
-  // [fn] loadModel: muat dan cache model .glb
   function loadModel(modelUrl) {
     if (modelCache.has(modelUrl)) {
       return Promise.resolve(modelCache.get(modelUrl));
@@ -398,13 +383,12 @@ export function createModelLoader(renderer) {
     });
   }
 
-  // [fn] applyTexture: tempelkan tekstur motif, preset bahan, dan sisi belakang ke material model
   function applyTexture(entry, texture, backTexture, product, modelUrl) {
     if (!entry) return;
     const preset = resolveFabricPreset(product);
     const repeat = resolveTextureRepeat(modelUrl, entry.uvSpan);
 
-    // Tekstur cache dipakai bersama; clone bila perlu diulang agar model lain tidak ikut berubah
+    // Clone tekstur cache sebelum ubah repeat agar tidak memengaruhi model lain.
     if (entry.tiledMaps) {
       entry.tiledMaps.forEach((map) => map.dispose());
     }
@@ -454,7 +438,6 @@ export function createModelLoader(renderer) {
     }
   }
 
-  // [fn] loadProductAsset: muat model + tekstur depan & belakang produk sekaligus
   async function loadProductAsset({ modelUrl, textureUrl, backTextureUrl, product }) {
     const [entry, texture, backTexture] = await Promise.all([
       loadModel(modelUrl),
@@ -465,7 +448,6 @@ export function createModelLoader(renderer) {
     return entry;
   }
 
-  // [fn] disposeAll: bersihkan seluruh cache geometri, material, dan tekstur (termasuk prosedural)
   function disposeAll() {
     for (const entry of modelCache.values()) {
       entry.pivot.traverse((child) => {

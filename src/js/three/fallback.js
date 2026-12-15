@@ -1,4 +1,3 @@
-// [fn] isWebGLAvailable: cek dukungan WebGL browser
 export function isWebGLAvailable() {
   try {
     const testCanvas = document.createElement("canvas");
@@ -11,11 +10,11 @@ export function isWebGLAvailable() {
   }
 }
 
-// [fn] attachContextListeners: pasang listener context lost & restored
 export function attachContextListeners(canvas, { onLost, onRestored } = {}) {
   if (!canvas) return () => {};
 
   const handleLost = (event) => {
+    // Wajib dipanggil agar browser mengizinkan event webglcontextrestored.
     event.preventDefault();
     if (typeof onLost === "function") onLost(event);
   };
@@ -33,7 +32,6 @@ export function attachContextListeners(canvas, { onLost, onRestored } = {}) {
   };
 }
 
-// [fn] notifyStatus: kirim pesan status ke UI
 export function notifyStatus(message) {
   window.dispatchEvent(
     new CustomEvent("batik:viewer-status", {
@@ -42,7 +40,6 @@ export function notifyStatus(message) {
   );
 }
 
-// [fn] notifyFallback: picu alih tampilan ke foto asli
 export function notifyFallback(reason, message) {
   window.dispatchEvent(
     new CustomEvent("batik:viewer-fallback", {

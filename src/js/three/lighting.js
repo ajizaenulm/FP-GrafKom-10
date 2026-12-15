@@ -1,12 +1,11 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-// [fn] setupLighting: pasang IBL lembut, lampu studio seimbang, dan bidang contact shadow
 export function setupLighting(scene, renderer) {
   const group = new THREE.Group();
   group.name = "StudioLighting";
 
-  // IBL prosedural (RoomEnvironment) dengan blur tinggi (sigma 0.12) agar pantulan rata & natural
+  // Blur tinggi (0.12) mencegah hotspot pantulan tajam pada permukaan kain.
   let envRenderTarget = null;
   if (renderer) {
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -20,12 +19,10 @@ export function setupLighting(scene, renderer) {
     pmremGenerator.dispose();
   }
 
-  // Ambient hemisphere sangat lembut untuk menjaga detail lipatan gelap tetap terbaca
   const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe2d9cc, 0.28);
   hemiLight.position.set(0, 4, 0);
   group.add(hemiLight);
 
-  // Key light utama netral dari atas-depan-kanan (membentuk kontur lipatan & contact shadow)
   const keyLight = new THREE.DirectionalLight(0xfffdf9, 1.15);
   keyLight.position.set(2.2, 3.8, 2.8);
   keyLight.castShadow = true;
@@ -41,12 +38,10 @@ export function setupLighting(scene, renderer) {
   keyLight.shadow.radius = 4;
   group.add(keyLight);
 
-  // Fill bounce tipis dari sisi berlawanan agar kontras tetap lembut seperti studio kain
   const fillLight = new THREE.DirectionalLight(0xfff9f2, 0.24);
   fillLight.position.set(-2.6, 1.2, 1.8);
   group.add(fillLight);
 
-  // Bidang lantai transparan penangkap bayangan (contact shadow) di bawah model
   const shadowPlaneGeo = new THREE.PlaneGeometry(6, 6);
   const shadowPlaneMat = new THREE.ShadowMaterial({ opacity: 0.11 });
   const shadowPlane = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
@@ -58,14 +53,13 @@ export function setupLighting(scene, renderer) {
 
   scene.add(group);
 
-  // [fn] setShadowFloorY: sesuaikan tinggi bidang contact shadow tepat di bawah dasar model
   function setShadowFloorY(y) {
     if (Number.isFinite(y)) {
+      // Offset -0.04 mencegah z-fighting antara dasar model dan bidang bayangan.
       shadowPlane.position.y = y - 0.04;
     }
   }
 
-  // [fn] dispose: lepas dan bersihkan seluruh lampu, IBL, dan bidang bayangan
   function dispose() {
     scene.remove(group);
     if (envRenderTarget) {

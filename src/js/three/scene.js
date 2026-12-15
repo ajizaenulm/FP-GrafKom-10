@@ -5,7 +5,7 @@ export const DEFAULT_CAMERA_TARGET = new THREE.Vector3(0, 0, 0);
 const BASE_FOV_DEG = 40;
 const MAX_MOBILE_FOV_DEG = 62;
 
-// [fn] computeResponsiveFov: jaga lebar pandang horizontal tetap proporsional pada layar sempit/mobile
+// Jaga FOV horizontal agar model tidak terpotong di layar potret.
 function computeResponsiveFov(aspect) {
   if (!aspect || aspect >= 1) return BASE_FOV_DEG;
   const halfBaseRad = THREE.MathUtils.degToRad(BASE_FOV_DEG / 2);
@@ -13,10 +13,10 @@ function computeResponsiveFov(aspect) {
   return Math.min(MAX_MOBILE_FOV_DEG, Math.max(BASE_FOV_DEG, THREE.MathUtils.radToDeg(responsiveRad)));
 }
 
-// [fn] createSceneContext: inisialisasi Scene, Camera, dan WebGLRenderer
 export function createSceneContext(canvas) {
   const scene = new THREE.Scene();
-  scene.background = null; // Transparan mengikuti latar .viewer-stage
+  // Transparan mengikuti latar .viewer-stage.
+  scene.background = null;
 
   const rect = canvas.parentElement?.getBoundingClientRect();
   const initialWidth = Math.max(1, Math.round(rect?.width || canvas.clientWidth || 640));
@@ -48,7 +48,6 @@ export function createSceneContext(canvas) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.setClearColor(0x000000, 0);
 
-  // [fn] resize: sesuaikan rasio kamera, FOV responsif, dan ukuran renderer
   function resize(width, height) {
     const safeW = Math.max(1, Math.round(width || 0));
     const safeH = Math.max(1, Math.round(height || 0));
@@ -60,7 +59,6 @@ export function createSceneContext(canvas) {
     renderer.setSize(safeW, safeH, false);
   }
 
-  // [fn] dispose: bersihkan resource renderer
   function dispose() {
     renderer.dispose();
   }

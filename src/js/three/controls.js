@@ -2,7 +2,6 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { DEFAULT_CAMERA_POSITION, DEFAULT_CAMERA_TARGET } from "./scene.js";
 
-// [fn] prefersReducedMotion: cek preferensi gerak minimal perangkat
 function prefersReducedMotion() {
   return (
     typeof window.matchMedia === "function" &&
@@ -10,7 +9,6 @@ function prefersReducedMotion() {
   );
 }
 
-// [fn] createControls: inisialisasi OrbitControls dan helper kamera
 export function createControls(camera, domElement) {
   const controls = new OrbitControls(camera, domElement);
   controls.enableDamping = true;
@@ -28,7 +26,6 @@ export function createControls(camera, domElement) {
   const offset = new THREE.Vector3();
   const spherical = new THREE.Spherical();
 
-  // [fn] rotateBy: putar kamera secara inkremental (yaw, pitch)
   function rotateBy(yaw = 0, pitch = 0) {
     offset.copy(camera.position).sub(controls.target);
     spherical.setFromVector3(offset);
@@ -44,7 +41,6 @@ export function createControls(camera, domElement) {
     controls.update();
   }
 
-  // [fn] zoomBy: ubah jarak kamera terhadap target
   function zoomBy(factor) {
     offset.copy(camera.position).sub(controls.target);
     const currentDist = offset.length();
@@ -60,17 +56,14 @@ export function createControls(camera, domElement) {
     }
   }
 
-  // [fn] zoomIn: perbesar tampilan kamera
   function zoomIn() {
     zoomBy(0.85);
   }
 
-  // [fn] zoomOut: perkecil tampilan kamera
   function zoomOut() {
     zoomBy(1.18);
   }
 
-  // [fn] setAutoRotate: atur putar otomatis kamera
   function setAutoRotate(enabled) {
     if (enabled && prefersReducedMotion()) {
       controls.autoRotate = false;
@@ -80,7 +73,6 @@ export function createControls(camera, domElement) {
     return controls.autoRotate;
   }
 
-  // [fn] resetView: kembalikan kamera ke posisi awal
   function resetView() {
     controls.autoRotate = false;
     camera.position.copy(DEFAULT_CAMERA_POSITION);
@@ -89,12 +81,10 @@ export function createControls(camera, domElement) {
     controls.update();
   }
 
-  // [fn] update: perbarui damping OrbitControls tiap frame
   function update() {
     controls.update();
   }
 
-  // [fn] dispose: bersihkan event listener OrbitControls
   function dispose() {
     controls.dispose();
   }
