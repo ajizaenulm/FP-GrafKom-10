@@ -13,7 +13,8 @@
 
 /* Beranda: header menyatu dengan latar hero, lalu mengeras saat halaman digulir */
 .page-home .site-header,
-.page-katalog .site-header {
+.page-katalog .site-header,
+.page-tentang .site-header {
   background: linear-gradient(180deg, rgba(249, 246, 241, 0.97) 0%, rgba(249, 246, 241, 0.86) 58%, rgba(249, 246, 241, 0.5) 100%);
   border-bottom-color: transparent;
   backdrop-filter: none;
@@ -353,11 +354,16 @@
 /* Unified Site Footer */
 .site-footer {
   margin-top: 4rem;
-  background: var(--bg-subtle);
-  border-top: 1px solid var(--border);
+  background: var(--accent);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding: 3.25rem 0 1.75rem;
   font-size: 0.9rem;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.site-footer .brand-mark {
+  background: #f7efe3;
+  color: var(--accent);
 }
 
 .footer-grid {
@@ -384,14 +390,14 @@
   font-family: var(--font-serif);
   font-size: 1.18rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #ffffff;
   letter-spacing: -0.01em;
 }
 
 .footer-desc {
   max-width: 36ch;
   line-height: 1.68;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .footer-heading {
@@ -399,7 +405,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: var(--text-primary);
+  color: #ffffff;
   margin-bottom: 0.9rem;
 }
 
@@ -415,12 +421,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.8);
   transition: color var(--dur-fast) var(--ease-out);
 }
 
 .footer-links a:hover {
-  color: var(--accent);
+  color: #ffffff;
 }
 
 .footer-contact-item {
@@ -432,40 +438,44 @@
 
 .footer-contact-item .icon {
   margin-top: 0.22rem;
-  color: var(--accent);
+  color: #f3ddca;
 }
 
 .footer-cta-link {
-  color: var(--accent) !important;
+  color: #ffffff !important;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .footer-cta-link:hover {
-  color: var(--accent-hover) !important;
+  color: #f3ddca !important;
 }
 
 .footer-address-link {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: rgba(110, 63, 36, 0.35);
+  text-decoration-color: rgba(255, 255, 255, 0.45);
   text-underline-offset: 3px;
 }
 
+.site-footer .text-muted-note {
+  color: rgba(255, 255, 255, 0.72);
+}
+
 .footer-address-link:hover {
-  color: var(--accent);
+  color: #ffffff;
   text-decoration-color: currentColor;
 }
 
 .footer-bottom {
   margin-top: 2.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem;
   font-size: 0.82rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.75);
 }

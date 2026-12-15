@@ -42,6 +42,45 @@ export function setupLighting(scene, renderer) {
   fillLight.position.set(-2.6, 1.2, 1.8);
   group.add(fillLight);
 
+  const DEFAULT_KEY_INTENSITY = 1.15;
+  const DEFAULT_FILL_INTENSITY = 0.24;
+  const DEFAULT_HEMI_INTENSITY = 0.28;
+  const DEFAULT_ENV_INTENSITY = 0.55;
+  const DEFAULT_ANGLE = Math.round((Math.atan2(2.2, 2.8) * 180) / Math.PI);
+  const KEY_RADIUS = Math.hypot(2.2, 2.8);
+  const KEY_HEIGHT = 3.8;
+
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  // [fn] setIntensity: atur kecerahan keseluruhan lewat persentase 40–180
+  function setIntensity(percent) {
+    const factor = clamp(Number(percent) || 100, 40, 180) / 100;
+    keyLight.intensity = DEFAULT_KEY_INTENSITY * factor;
+    fillLight.intensity = DEFAULT_FILL_INTENSITY * factor;
+    hemiLight.intensity = DEFAULT_HEMI_INTENSITY * Math.min(factor, 1.35);
+    if ("environmentIntensity" in scene) {
+      scene.environmentIntensity = Math.min(1, DEFAULT_ENV_INTENSITY * factor);
+    }
+  }
+
+  // [fn] setDirection: putar key light mengelilingi model, bayangan ikut berpindah
+  function setDirection(degrees) {
+    const angle = (Number(degrees) || 0) * (Math.PI / 180);
+    keyLight.position.set(
+      Math.sin(angle) * KEY_RADIUS,
+      KEY_HEIGHT,
+      Math.cos(angle) * KEY_RADIUS
+    );
+  }
+
+
+  function reset() {
+    setIntensity(100);
+    setDirection(DEFAULT_ANGLE);
+  }
+
   const shadowPlaneGeo = new THREE.PlaneGeometry(6, 6);
   const shadowPlaneMat = new THREE.ShadowMaterial({ opacity: 0.11 });
   const shadowPlane = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
@@ -78,7 +117,11 @@ export function setupLighting(scene, renderer) {
     group,
     lights: { hemiLight, keyLight, fillLight },
     shadowPlane,
+    defaultDirection: DEFAULT_ANGLE,
     setShadowFloorY,
+    setIntensity,
+    setDirection,
+    reset,
     dispose
   };
 }

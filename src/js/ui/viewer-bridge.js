@@ -288,6 +288,19 @@
       this.renderStatus();
     }
 
+    setLightIntensity(value) {
+      this.emit("setLightIntensity", Number(value));
+    }
+
+    setLightDirection(value) {
+      this.emit("setLightDirection", Number(value));
+    }
+
+    resetLighting() {
+      this.emit("resetLighting");
+      this.setStatusNote("Pencahayaan kembali ke pengaturan awal.");
+    }
+
     zoomIn() {
       this.zoom = Math.min(1.3, Number((this.zoom + 0.1).toFixed(2)));
       this.applyPreviewTransform();

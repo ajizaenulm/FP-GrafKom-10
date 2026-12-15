@@ -167,6 +167,42 @@
   max-width: 60ch;
 }
 
+
+/* Header Tentang Kami: menyatu dengan navbar di atas foto mitra */
+.page-head--about {
+  margin-top: calc(var(--header-h) * -1);
+  padding: calc(var(--header-h) + 3.25rem) 0 3.25rem;
+  background-color: #f7f2ea;
+  background-image:
+    linear-gradient(180deg, rgba(249, 246, 241, 0) 55%, rgba(249, 246, 241, 0.7) 84%, #f9f6f1 100%),
+    linear-gradient(90deg, rgba(250, 247, 241, 0.97) 0%, rgba(250, 247, 241, 0.9) 38%, rgba(250, 247, 241, 0.45) 64%, rgba(250, 247, 241, 0) 100%),
+    url("../../assets/photos/tentang-batik-tin-gundih.webp");
+  background-size: cover;
+  background-position: calc(50% + 22vw) 55%;
+  background-repeat: no-repeat;
+}
+
+.page-head--about h1 {
+  font-size: clamp(2.1rem, 4vw, 3.05rem);
+  max-width: 26ch;
+}
+
+.page-head--about p {
+  font-size: 1.02rem;
+  max-width: 52ch;
+}
+
+@media (max-width: 899px) {
+  .page-head--about {
+    padding: calc(var(--header-h) + 2.5rem) 0 2.75rem;
+    background-image:
+      linear-gradient(180deg, rgba(250, 247, 241, 0.97) 0%, rgba(250, 247, 241, 0.93) 55%, rgba(250, 247, 241, 0.82) 100%),
+      url("../../assets/photos/tentang-batik-tin-gundih.webp");
+    background-size: cover;
+    background-position: center 45%;
+  }
+}
+
 /* Header katalog menyatu dengan navbar di atas foto mitra */
 .page-head--catalog {
   margin-top: calc(var(--header-h) * -1);
@@ -195,7 +231,7 @@
   .page-head--catalog {
     padding: calc(var(--header-h) + 2.5rem) 0 2.75rem;
     background-image:
-      linear-gradient(180deg, rgba(250, 247, 241, 0.95) 0%, rgba(250, 247, 241, 0.9) 55%, rgba(250, 247, 241, 0.8) 100%),
+      linear-gradient(180deg, rgba(250, 247, 241, 0.97) 0%, rgba(250, 247, 241, 0.93) 55%, rgba(250, 247, 241, 0.82) 100%),
       url("../../assets/photos/katalog-batik-tin-gundih.webp?v=4");
     background-position: center 40%;
   }
@@ -907,6 +943,29 @@
   opacity: 0.42;
 }
 
+.lighting-controls {
+  flex-basis: 100%;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border);
+  gap: 0.55rem 0.9rem;
+}
+
+.lighting-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.lighting-controls .scale-control input[type="range"] {
+  width: 86px;
+}
+
+.lighting-controls .btn-sm {
+  min-height: 32px;
+}
+
 .viewer-status-bar {
   padding: 0.6rem 1.15rem;
   border-top: 1px solid var(--border);
@@ -1042,6 +1101,59 @@
   font-weight: 600;
 }
 
+.size-details {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.size-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  list-style: none;
+}
+
+.size-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.size-details summary::after {
+  content: "+";
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.size-details[open] summary::after {
+  content: "\2212";
+}
+
+.size-list {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.size-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.size-list strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .detail-story {
   margin-top: 3.5rem;
   padding-top: 2.25rem;
@@ -1080,6 +1192,139 @@
   font-size: 0.85rem;
   color: var(--text-secondary);
   line-height: 1.55;
+}
+
+/* Dokumentasi proses: tiga kartu dalam satu baris dengan animasi gulir */
+.about-intro {
+  padding-bottom: 2.25rem;
+}
+
+.photo-row-section {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.photo-row-wrap {
+  height: 170vh;
+  position: relative;
+}
+
+.photo-row-sticky {
+  position: sticky;
+  top: calc(var(--header-h) + 1.25rem);
+  display: flex;
+  align-items: center;
+  min-height: 68vh;
+}
+
+.photo-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: end;
+  width: 100%;
+}
+
+.row-card {
+  margin: 0;
+  padding: 10px 10px 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  box-shadow:
+    0 20px 48px rgba(43, 27, 16, 0.16),
+    0 2px 6px rgba(43, 27, 16, 0.08);
+  transform:
+    translate3d(
+      0,
+      calc((1 - var(--local, 1)) * 52vh + var(--local, 1) * var(--end-y, 0px)),
+      0
+    )
+    rotate(
+      calc(
+        (1 - var(--local, 1)) * var(--rot-start, 0deg) +
+        var(--local, 1) * var(--rot-end, 0deg)
+      )
+    );
+  opacity: calc(0.32 + 0.68 * var(--local, 1));
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+.row-card--left {
+  --local: var(--p0, 1);
+  --rot-start: -4deg;
+  --rot-end: -1.5deg;
+  --end-y: 18px;
+}
+
+.row-card--center {
+  --local: var(--p1, 1);
+  --rot-start: 2deg;
+  --rot-end: 0deg;
+  --end-y: 0px;
+}
+
+.row-card--right {
+  --local: var(--p2, 1);
+  --rot-start: 4deg;
+  --rot-end: 1.5deg;
+  --end-y: 26px;
+}
+
+.row-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.row-card figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.8rem 0.35rem 0.95rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.photo-index {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+@media (max-width: 859px) {
+  .photo-row-wrap {
+    height: auto;
+  }
+
+  .photo-row-sticky {
+    position: static;
+    display: block;
+    min-height: 0;
+    padding-bottom: 0.5rem;
+  }
+
+  .photo-row {
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.25rem 0 1rem;
+    scrollbar-width: thin;
+  }
+
+  .row-card {
+    flex: 0 0 78%;
+    scroll-snap-align: center;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* TENTANG KAMI */

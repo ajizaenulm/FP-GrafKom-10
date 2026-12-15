@@ -44,14 +44,15 @@
 
   function formatDimensi(dimensi) {
     if (!dimensi || !dimensi.panjangCm || !dimensi.lebarCm) return "-";
-    return `${dimensi.panjangCm} x ${dimensi.lebarCm} cm`;
+    return `${dimensi.lebarCm} × ${dimensi.panjangCm} cm`;
   }
 
-  function buildInquiryText(product, modelLabel) {
+  function buildInquiryText(product, modelLabel, spec = {}) {
     const kode = product.kode ? ` (${product.kode})` : "";
-    const bahan = product.bahan ? ` berbahan ${product.bahan}` : "";
-    const dimensi = formatDimensi(product.dimensi);
-    const details = [dimensi !== "-" ? dimensi : "", modelLabel ? `bentuk ${modelLabel}` : ""]
+    const bahanText = spec.bahan || product.bahan || "";
+    const bahan = bahanText ? ` berbahan ${bahanText}` : "";
+    const dimensiText = spec.ukuran || formatDimensi(product.dimensi);
+    const details = [dimensiText !== "-" ? dimensiText : "", modelLabel ? `bentuk ${modelLabel}` : ""]
       .filter(Boolean)
       .join(", ");
     const detailNote = details ? ` (${details})` : "";

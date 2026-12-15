@@ -17,8 +17,8 @@
   <link rel="preload" as="font" type="font/woff2" href="../vendor/fonts/playfair-display-500.woff2" crossorigin>
   <link rel="stylesheet" href="../styles/fonts.css?v=1">
   <link rel="stylesheet" href="../styles/base.css?v=7">
-  <link rel="stylesheet" href="../styles/components.css?v=13">
-  <link rel="stylesheet" href="../styles/pages.css?v=40">
+  <link rel="stylesheet" href="../styles/components.css?v=16">
+  <link rel="stylesheet" href="../styles/pages.css?v=67">
   <link rel="stylesheet" href="../styles/extras.css?v=10">
   <script type="importmap">
     {
@@ -88,7 +88,7 @@
             </div>
           </div>
 
-          <div class="viewer-stage" data-viewer-stage tabindex="0" aria-label="Area tampilan kain batik interaktif. Geser untuk memutar, gunakan tombol panah, plus atau minus untuk memperbesar dan memperkecil, serta angka 0 untuk kembali ke posisi awal.">
+          <div class="viewer-stage" data-viewer-stage role="group" tabindex="0" aria-label="Area tampilan kain batik interaktif. Geser untuk memutar, gunakan tombol panah, plus atau minus untuk memperbesar dan memperkecil, serta angka 0 untuk kembali ke posisi awal.">
             <canvas class="viewer-canvas" id="batik-3d-canvas" data-viewer-canvas hidden></canvas>
 
             <div class="viewer-preview-stage" data-viewer-placeholder>
@@ -153,6 +153,21 @@
                 <span data-scale-value>100%</span>
               </label>
             </div>
+
+            <div class="control-group lighting-controls" role="group" aria-label="Pengaturan pencahayaan">
+              <span class="lighting-label">Pencahayaan</span>
+              <label class="scale-control">
+                <span>Terang</span>
+                <input type="range" min="40" max="180" step="5" value="100" data-light-intensity data-3d-only aria-label="Atur kecerahan cahaya">
+                <span data-light-intensity-value>100%</span>
+              </label>
+              <label class="scale-control">
+                <span>Arah</span>
+                <input type="range" min="0" max="360" step="1" value="38" data-light-angle data-3d-only aria-label="Atur arah cahaya">
+                <span data-light-angle-value>38°</span>
+              </label>
+              <button type="button" class="btn btn-secondary btn-sm" data-light-reset data-3d-only>Reset Cahaya</button>
+            </div>
           </div>
 
           <div class="viewer-status-bar">
@@ -180,11 +195,11 @@
           <div>
             <label class="swatch-section-title" for="model-select" style="display: block;">Bentuk Tampilan</label>
             <select id="model-select" class="search-input" style="max-width: 100%; width: 100%;" data-model-select data-3d-only>
-              <option value="assets/models/kain.glb">Lembar Kain</option>
-              <option value="assets/models/shirt_sketchfab.glb">Kemeja</option>
-              <option value="assets/models/blue_blouse.glb">Blus</option>
-              <option value="assets/models/dress_sketchfab.glb">Gaun</option>
-              <option value="assets/models/totebag_dns.glb">Tas Tote</option>
+              <option value="assets/models/kain.glb" data-bahan="Kain Primisima" data-ukuran="">Lembar Kain</option>
+              <option value="assets/models/shirt_sketchfab.glb" data-bahan="Kain Primisima" data-ukuran="115 × 220 cm">Kemeja</option>
+              <option value="assets/models/blue_blouse.glb" data-bahan="Kain Primisima" data-ukuran="115 × 220 cm">Blus</option>
+              <option value="assets/models/dress_sketchfab.glb" data-bahan="Kain Primisima" data-ukuran="115 × 220 cm">Gaun</option>
+              <option value="assets/models/totebag_dns.glb" data-bahan="Kain blacu/kanvas" data-ukuran="30 × 40 cm">Tas Tote</option>
             </select>
           </div>
 
@@ -198,14 +213,32 @@
               <dd data-product-teknik>-</dd>
             </div>
             <div class="spec-item">
-              <dt>Ukuran Kain</dt>
+              <dt>Ukuran</dt>
               <dd data-product-dimensi>-</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Pewarna</dt>
+              <dd>Pewarna batik Remasol</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Bahan Pendukung</dt>
+              <dd>Lilin/malam, soda as</dd>
             </div>
             <div class="spec-item">
               <dt>Ketersediaan</dt>
               <dd data-product-ketersediaan>-</dd>
             </div>
           </dl>
+
+          <details class="size-details">
+            <summary>Ukuran &amp; bahan lain</summary>
+            <ul class="size-list">
+              <li><span>Bahan baju</span><strong>115 × 220 cm</strong></li>
+              <li><span>Scarf</span><strong>50 × 50 cm</strong></li>
+              <li><span>Slayer</span><strong>45 × 115 cm</strong></li>
+              <li><span>Totebag (blacu/kanvas)</span><strong>30 × 40 cm</strong></li>
+            </ul>
+          </details>
 
           <div class="inquiry-box">
             <div class="swatch-section-title" style="margin-bottom: 0;">Tanyakan ke Pengrajin</div>
@@ -276,10 +309,10 @@
 
   <script src="../js/ui/nav.js?v=7" defer></script>
   <script src="../js/ui/site-config.js?v=7" defer></script>
-  <script src="../js/ui/data-service.js?v=8" defer></script>
-  <script src="../js/ui/viewer-bridge.js?v=9" defer></script>
-  <script src="../js/ui/detail-ui.js?v=7" defer></script>
+  <script src="../js/ui/data-service.js?v=9" defer></script>
+  <script src="../js/ui/viewer-bridge.js?v=11" defer></script>
+  <script src="../js/ui/detail-ui.js?v=11" defer></script>
   <script src="../js/ui/contact-ui.js?v=7" defer></script>
-  <script type="module" src="../js/three/index.js?v=10"></script>
+  <script type="module" src="../js/three/index.js?v=15"></script>
 </body>
 </html>

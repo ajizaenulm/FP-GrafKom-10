@@ -6,9 +6,9 @@ import {
   notifyRestored
 } from "./fallback.js";
 import { createSceneContext } from "./scene.js";
-import { setupLighting } from "./lighting.js";
+import { setupLighting } from "./lighting.js?v=3";
 import { createControls } from "./controls.js";
-import { createModelLoader } from "./modelLoader.js?v=3";
+import { createModelLoader } from "./modelLoader.js?v=4";
 
 function initBatik3DViewer() {
   const canvas = document.getElementById("batik-3d-canvas");
@@ -216,8 +216,24 @@ function initBatik3DViewer() {
   window.addEventListener("pagehide", handlePageHide);
   window.addEventListener("pageshow", handlePageShow);
 
+  function setLightIntensity(percent) {
+    lighting.setIntensity(percent);
+  }
+
+  function setLightDirection(degrees) {
+    lighting.setDirection(degrees);
+  }
+
+  function resetLighting() {
+    lighting.reset();
+  }
+
   window.Batik3DViewer = {
     loadProduct,
+    setLightIntensity,
+    setLightDirection,
+    resetLighting,
+    lightDefaults: { intensity: 100, direction: lighting.defaultDirection },
     rotateBy,
     resize,
     setScale,
